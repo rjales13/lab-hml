@@ -22,6 +22,9 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## CI build
 
+GitHub Actions runs ESLint as a required check. Generated Prisma client files and
+coverage reports are excluded from linting.
+
 Authenticated routes are rendered on demand, so the CI build does not need
 database access. GitHub Actions deliberately uses an empty `DATABASE_URL` and a
 temporary Better Auth secret to verify this. Vercel must still provide the real
