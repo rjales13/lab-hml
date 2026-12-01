@@ -37,6 +37,24 @@ DATABASE_URL='' BETTER_AUTH_URL='http://localhost:3000' \
   BETTER_AUTH_SECRET="$(openssl rand -hex 32)" npm run build:ci
 ```
 
+## Browser tests
+
+Playwright tests run in Chromium against a production build and an isolated,
+temporary MongoDB replica set. They do not use the database or authentication
+credentials from `.env`. The first run downloads MongoDB binaries and requires
+internet access. Install the browser once, then run:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+Port 3100 must be available. The test server creates a temporary admin account
+and data in the isolated database, then stops the server and database after the
+run. CI installs Chromium and its Linux dependencies and retains traces and
+screenshots from failed tests for seven days. Unit tests remain available via
+`npm run test:run`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
