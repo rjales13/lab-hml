@@ -19,6 +19,7 @@ export default defineConfig({
     url: 'http://127.0.0.1:3100/login',
     timeout: 240_000,
     reuseExistingServer: false,
+    stdout: 'pipe',
     gracefulShutdown: { signal: 'SIGTERM', timeout: 10_000 },
   },
 });

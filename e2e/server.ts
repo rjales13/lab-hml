@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
+import { spawn, type ChildProcess } from 'node:child_process';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
 import { testUser } from './credentials';
 
@@ -8,17 +8,36 @@ async function main() {
     replSet: { count: 1, storageEngine: 'wiredTiger' },
   });
   let server: ChildProcess | undefined;
+  let setupProcess: ChildProcess | undefined;
   let shuttingDown = false;
 
   async function shutdown(exitCode: number) {
     if (shuttingDown) return;
     shuttingDown = true;
-    if (server?.pid && server.exitCode === null && server.signalCode === null) {
-      server.kill('SIGTERM');
-      await new Promise<void>((resolve) => server?.once('exit', () => resolve()));
+    for (const child of [setupProcess, server]) {
+      if (child?.pid && child.exitCode === null && child.signalCode === null) {
+        child.kill('SIGTERM');
+        await new Promise<void>((resolve) => child.once('close', () => resolve()));
+      }
     }
     await mongo.stop();
     process.exit(exitCode);
+  }
+
+  async function runSetup(command: string, args: string[]) {
+    const child = spawn(command, args, { stdio: 'inherit' });
+    setupProcess = child;
+    try {
+      await new Promise<void>((resolve, reject) => {
+        child.once('error', reject);
+        child.once('close', (code, signal) => {
+          if (code === 0) resolve();
+          else reject(new Error(`${command} ${args.join(' ')} failed: ${signal ?? `exit code ${code}`}`));
+        });
+      });
+    } finally {
+      setupProcess = undefined;
+    }
   }
 
   process.once('SIGINT', () => void shutdown(0));
@@ -29,17 +48,8 @@ async function main() {
     process.env.BETTER_AUTH_URL = 'http://127.0.0.1:3100';
     process.env.BETTER_AUTH_SECRET = randomBytes(32).toString('hex');
 
-    const build = spawnSync('npm', ['run', 'build:ci'], { stdio: 'inherit' });
-    if (build.status !== 0) {
-      throw new Error(`E2E build failed: ${build.error?.message ?? build.status}`);
-    }
-
-    const push = spawnSync('npx', ['prisma', 'db', 'push'], {
-      stdio: 'inherit',
-    });
-    if (push.status !== 0) {
-      throw new Error(`E2E database setup failed: ${push.error?.message ?? push.status}`);
-    }
+    await runSetup('npm', ['run', 'build:ci']);
+    await runSetup('npx', ['prisma', 'db', 'push']);
 
     const { auth } = await import('../src/lib/auth');
     const { prisma } = await import('../src/lib/prisma');
