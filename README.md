@@ -20,6 +20,23 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## CI build
+
+GitHub Actions runs ESLint as a required check. Generated Prisma client files and
+coverage reports are excluded from linting.
+
+Authenticated routes are rendered on demand, so the CI build does not need
+database access. GitHub Actions deliberately uses an empty `DATABASE_URL` and a
+temporary Better Auth secret to verify this. Vercel must still provide the real
+database and Better Auth environment variables for the deployed application.
+
+To reproduce the CI build locally without connecting to a database:
+
+```bash
+DATABASE_URL='' BETTER_AUTH_URL='http://localhost:3000' \
+  BETTER_AUTH_SECRET="$(openssl rand -hex 32)" npm run build:ci
+```
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

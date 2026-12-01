@@ -7,6 +7,8 @@ import CoreProvider from '@/components/core-provider';
 import { userRoles, UserRoleValue } from '@/models/user-role';
 import { UserProvider } from '@/contexts/user-contexts';
 
+export const dynamic = 'force-dynamic';
+
 export default async function AuthLayout({
   children,
 }: Readonly<{
