@@ -101,7 +101,7 @@ describe('AuthLayout', () => {
     expect(screen.getByText('Protected content')).toBeInTheDocument();
     expect(screen.getByText('Usuário')).toBeInTheDocument();
     expect(screen.getByText(userRoles.ADMIN)).toBeInTheDocument();
-    expect(screen.getByText('admin@examplex.com')).toBeInTheDocument();
+    expect(screen.getByText('admin@example.com')).toBeInTheDocument();
     expect(screen.getByText('admin-1')).toBeInTheDocument();
     expect(screen.getByText('Authenticated: true')).toBeInTheDocument();
     expect(screen.getByText('Admin: true')).toBeInTheDocument();
