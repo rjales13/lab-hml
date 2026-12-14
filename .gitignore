@@ -46,3 +46,6 @@ next-env.d.ts
 
 # mongodb
 /mongodb
+
+# playwright demo videos
+/demo-videos
