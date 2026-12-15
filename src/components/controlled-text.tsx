@@ -1,4 +1,5 @@
 import { useController, useFormContext } from 'react-hook-form';
+import { useErrorMessage } from '@/hooks/use-error-message';
 import { Label } from '@/components/ui/label';
 import { Tootip } from './tootip';
 import { Textarea } from './ui/textarea';
@@ -21,6 +22,7 @@ export const ControlledText = ({
   tootip,
   onChange,
 }: iControlledTextProps) => {
+  const translateError = useErrorMessage();
   const { control } = useFormContext();
   const { field, fieldState } = useController({ name, control });
 
@@ -45,7 +47,9 @@ export const ControlledText = ({
         onChange={handleChange}
       />
       {fieldState.error && (
-        <p className="text-sm text-red-500">{fieldState.error.message}</p>
+        <p className="text-sm text-red-500">
+          {translateError(fieldState.error.message)}
+        </p>
       )}
     </div>
   );

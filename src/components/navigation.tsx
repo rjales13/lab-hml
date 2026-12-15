@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { Tootip } from './tootip';
 import { INFO_MESSAGES } from '@/lib/messages/info';
 import { ConfirmationDialog } from './confirmation-dialog';
+import { useTranslations } from 'next-intl';
 
 interface iNavigationProps {
   id?: string;
@@ -29,6 +30,9 @@ export const Navigation = ({
   onRefresh,
 }: iNavigationProps) => {
   const router = useRouter();
+  const t = useTranslations('navigation');
+  const tCommon = useTranslations('common');
+  const tInfo = useTranslations('info');
   const filteredNavigation = !id
     ? navigation.filter((item) => item.nav !== 'deletar')
     : navigation;
@@ -55,7 +59,7 @@ export const Navigation = ({
           <Button
             key={item.name}
             type={item.type}
-            title={lowerCaseItem}
+            title={t(item.nav)}
             variant="outline"
             className={cn(
               lowerCaseItem === 'deletar' ? 'text-red-600' : 'text-blue-950',
@@ -73,8 +77,8 @@ export const Navigation = ({
             <ConfirmationDialog
               key={item.name}
               trigger={button}
-              title="Tem certeza que deseja continuar?"
-              description="Esta ação não poderá ser desfeita!"
+              title={tCommon('areYouSure')}
+              description={tCommon('cannotUndo')}
               onConfirm={onDelete}
             />
           );
@@ -83,7 +87,7 @@ export const Navigation = ({
         return button;
       })}
       {!isMainTab && (
-        <Tootip text={INFO_MESSAGES.disabledSaveOrDelete} animate />
+        <Tootip text={tInfo(INFO_MESSAGES.disabledSaveOrDelete)} animate />
       )}
     </div>
   );

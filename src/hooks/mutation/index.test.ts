@@ -46,12 +46,12 @@ describe('useMutation', () => {
     await act(async () => {
       returnValue = await result.current.handleMutation({
         mutationFn: mockMutationFn,
-        successMessage: 'Success!',
+        successMessage: 'adicionado',
       });
     });
 
     const { toast } = await import('sonner');
-    expect(vi.mocked(toast.success)).toHaveBeenCalledWith('Success!');
+    expect(vi.mocked(toast.success)).toHaveBeenCalledWith('Registro adicionado com sucesso!');
     expect(returnValue).toBeUndefined();
   });
 
@@ -66,7 +66,7 @@ describe('useMutation', () => {
     await act(async () => {
       returnValue = await result.current.handleMutation({
         mutationFn: mockMutationFn,
-        successMessage: 'Success!',
+        successMessage: 'adicionado',
       });
     });
 
@@ -93,7 +93,7 @@ describe('useMutation', () => {
     await act(async () => {
       await result.current.handleMutation({
         mutationFn: mockMutationFn,
-        successMessage: 'Success!',
+        successMessage: 'adicionado',
         redirectPath: 'consultorio',
       });
     });
@@ -119,7 +119,7 @@ describe('useMutation', () => {
     await act(async () => {
       await result.current.handleMutation({
         mutationFn: mockMutationFn,
-        successMessage: 'Success!',
+        successMessage: 'adicionado',
       });
     });
 
@@ -146,7 +146,7 @@ describe('useMutation', () => {
     await act(async () => {
       await result.current.handleMutation({
         mutationFn: mockMutationFn,
-        successMessage: 'Success!',
+        successMessage: 'adicionado',
         redirectPath: 'consultorio',
       });
     });
@@ -162,7 +162,7 @@ describe('useMutation', () => {
     await act(async () => {
       await result.current.handleMutation({
         mutationFn: mockMutationFn,
-        successMessage: 'Success!',
+        successMessage: 'adicionado',
       });
     });
 

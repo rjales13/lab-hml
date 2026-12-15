@@ -37,6 +37,32 @@ DATABASE_URL='' BETTER_AUTH_URL='http://localhost:3000' \
   BETTER_AUTH_SECRET="$(openssl rand -hex 32)" npm run build:ci
 ```
 
+## Languages (i18n)
+
+The interface is available in German (default), Portuguese and English using
+[`next-intl`](https://next-intl.dev). The language is chosen with the switcher
+in the header (or on the login page), stored in the `NEXT_LOCALE` cookie and,
+for signed-in users, saved on the user (`User.locale`). Routes do not change.
+The generated PDFs (roteiro, entradas, fechamento) stay in Portuguese.
+
+- Translations live in `messages/pt.json`, `messages/en.json` and
+  `messages/de.json`. `pt.json` is the source of truth: its keys are
+  type-checked, and a test fails if `en` or `de` is missing a key or changes the
+  placeholders (`{name}`) of a message.
+- In server components and actions use `getTranslations('namespace')`; in
+  client components use `useTranslations('namespace')`.
+- Zod schemas emit the keys from `ERROR_KEYS` (`src/lib/messages/errors.ts`);
+  the form controls translate them when rendering. Messages passed to
+  `useMutation` are keys of the `success` namespace.
+- Dates and numbers follow the active language through `intlLocales`
+  (`src/i18n/config.ts`); currency stays BRL.
+- Unit tests render Portuguese by default. Set `testIntl.locale = 'de'`
+  (`src/test/intl.ts`) to render another language; it resets after each test.
+
+To add a language: add it to `locales`, `localeLabels` and `intlLocales` in
+`src/i18n/config.ts`, then create `messages/<locale>.json` with the same keys
+as `pt.json`.
+
 ## Browser tests
 
 Playwright tests run in Chromium against a production build and an isolated,

@@ -4,17 +4,20 @@ import { ReceiptText } from 'lucide-react';
 import { Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getConsultorioDentista } from './actions';
+import { getTranslations } from 'next-intl/server';
+import { useTranslations } from 'next-intl';
 
 interface iFechamentProps {
   id: string;
 }
 
 export const FechamentoListTemplate = ({ id }: iFechamentProps) => {
+  const t = useTranslations('entities.fechamento');
   return (
     <>
       <AboutSection
-        title="Listagem de Fechamento"
-        subtitle="Veja todos os fechamentos cadastrados"
+        title={t('listTitle')}
+        subtitle={t('listSubtitle')}
         icon={ReceiptText}
       />
       <div className="m-auto lg:w-4xl">
@@ -27,6 +30,7 @@ export const FechamentoListTemplate = ({ id }: iFechamentProps) => {
 };
 
 export async function FechamentoDataTable({ id }: iFechamentProps) {
+  const t = await getTranslations('entities.fechamento');
   const isClosed = id.length === 24;
   const result = await getConsultorioDentista({ id, isClosed });
 
@@ -37,7 +41,7 @@ export async function FechamentoDataTable({ id }: iFechamentProps) {
       linkableFields={['nome', 'cobrança']}
       linkBasePath="../../fechamento"
       filterableField="nome"
-      filterPlaceholder="Filtrar datas..."
+      filterPlaceholder={t('filter')}
       insert={false}
       {...(isClosed && { param: id })}
     />

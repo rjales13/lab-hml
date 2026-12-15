@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { DataTable } from './data-table';
+import { testIntl } from '@/test/intl';
 
 // Mock next/navigation
 vi.mock('next/navigation', () => ({
@@ -328,5 +329,38 @@ describe('DataTable', () => {
     );
 
     expect(container.querySelector('table')).toBeInTheDocument();
+  });
+});
+
+describe('DataTable localization', () => {
+  interface Row {
+    id: string;
+    nome: string;
+    created_at: string;
+  }
+  const rows: Row[] = [{ id: '1', nome: 'Ana', created_at: '2026-03-04' }];
+
+  it.each([
+    ['pt', 'Nome', 'Criado em', '04/03/2026', 'Filtrar...'],
+    ['en', 'Name', 'Created at', '04/03/2026', 'Filter...'],
+    ['de', 'Name', 'Erstellt am', '4.3.2026', 'Filtern...'],
+  ] as const)(
+    'shows column headers, dates and the filter placeholder in %s',
+    (locale, nameHeader, createdHeader, date, placeholder) => {
+      testIntl.locale = locale;
+
+      render(<DataTable<Row> data={rows} sortableFields={['nome']} />);
+
+      expect(screen.getByText(nameHeader)).toBeInTheDocument();
+      expect(screen.getByText(createdHeader)).toBeInTheDocument();
+      expect(screen.getByText(date)).toBeInTheDocument();
+      expect(screen.getByPlaceholderText(placeholder)).toBeInTheDocument();
+    }
+  );
+
+  it('keeps unknown column names as they are', () => {
+    render(<DataTable<{ id: string; apelido: string }> data={[{ id: '1', apelido: 'Zé' }]} />);
+
+    expect(screen.getByText('apelido')).toBeInTheDocument();
   });
 });

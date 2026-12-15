@@ -1,4 +1,4 @@
-import { ERROR_MESSAGES } from '@/lib/messages/errors';
+import { ERROR_KEYS } from '@/lib/messages/errors';
 import { z } from 'zod';
 
 const servicoFormSchema = z.object({
@@ -19,13 +19,13 @@ const servicoFormSchema = z.object({
 export const entradaFormSchema = z.object({
   id: z.string().optional(),
   consultorio: z.string().min(1, {
-    message: ERROR_MESSAGES.required,
+    message: ERROR_KEYS.required,
   }),
   dentista: z.string().min(1, {
-    message: ERROR_MESSAGES.required,
+    message: ERROR_KEYS.required,
   }),
   paciente: z.string().min(1, {
-    message: ERROR_MESSAGES.required,
+    message: ERROR_KEYS.required,
   }),
   observacao: z.string().optional(),
   servicos: z.array(servicoFormSchema),

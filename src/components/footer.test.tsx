@@ -11,22 +11,6 @@ vi.mock('next/link', () => ({
   ),
 }));
 
-// Mock features data
-vi.mock('@/data/features', () => ({
-  features: [
-    {
-      title: 'Dashboard',
-      icon: () => <span>DashboardIcon</span>,
-      link: '/dashboard',
-    },
-    {
-      title: 'Settings',
-      icon: () => <span>SettingsIcon</span>,
-      link: '/settings',
-    },
-  ],
-}));
-
 describe('Footer', () => {
   it('renders footer element', () => {
     const { container } = render(<Footer />);
@@ -46,7 +30,9 @@ describe('Footer', () => {
     render(<Footer />);
 
     const links = screen.getAllByRole('link');
-    expect(links.length).toBeGreaterThan(0);
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(
+      expect.arrayContaining(['/', '/consultorio', '/entrada'])
+    );
   });
 
   it('renders with fixed positioning', () => {

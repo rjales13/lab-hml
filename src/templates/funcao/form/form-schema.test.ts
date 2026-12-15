@@ -1,3 +1,4 @@
+import { ERROR_KEYS } from '@/lib/messages/errors';
 import { describe, expect, it } from 'vitest';
 import { funcaoFormSchema } from './form-schema';
 
@@ -11,7 +12,7 @@ describe('funcaoFormSchema', () => {
 
     expect(result.success).toBe(false);
     if (!result.success) {
-      expect(result.error.issues[0]?.message).toBe('Campo obrigatório.');
+      expect(result.error.issues[0]?.message).toBe(ERROR_KEYS.required);
     }
   });
 

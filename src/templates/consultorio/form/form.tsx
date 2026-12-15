@@ -23,8 +23,12 @@ import { SectionFive } from './form-section-five';
 import { SectionSix } from './form-section-six';
 import { BreadCrumb } from '@/components/breadcrumb';
 import { ScrollToTop } from '@/components/scroll-to-top';
+import { useTranslations } from 'next-intl';
 
 export const Form = (data: Partial<tConsultorioFormData>) => {
+  const tTabs = useTranslations('tabs');
+  const tFields = useTranslations('fields');
+  const tFieldLabels = useTranslations('fieldLabels');
   const [activeTab, setActiveTab] = useState('dados');
   const [enderecoCompleto, setEnderecoCompleto] = useState({
     logradouro: '',
@@ -182,7 +186,7 @@ export const Form = (data: Partial<tConsultorioFormData>) => {
                   className="text-md cursor-pointer rounded-md border border-gray-200 bg-white p-2 hover:shadow-xl hover:backdrop-blur-md data-[state=active]:bg-gray-100 data-[state=active]:shadow-xl data-[state=active]:backdrop-blur-md lg:p-4"
                 >
                   <Icon className="text-blue-400" />
-                  <span className="hidden lg:block">{tab.description}</span>
+                  <span className="hidden lg:block">{tTabs(tab.value)}</span>
                 </TabsTrigger>
               );
             })}
@@ -214,10 +218,10 @@ export const Form = (data: Partial<tConsultorioFormData>) => {
             <ListTabContent
               type="input"
               itens={telefonesWatch}
-              placeholder="ex: (11) 98765-9876"
+              placeholder={tFields('example', { value: '(11) 98765-9876' })}
               mask="(##) #####-####"
               fieldForm="telefones"
-              fieldLabel="telefone"
+              fieldLabel={tFieldLabels('phone')}
             />
           </TabsContent>
           <TabsContent value="dentistas">
@@ -227,7 +231,7 @@ export const Form = (data: Partial<tConsultorioFormData>) => {
               isPending={isPendingDentistas}
               itens={dentistasWatch}
               fieldForm="dentistas"
-              fieldLabel="dentista"
+              fieldLabel={tFieldLabels('dentist')}
             />
           </TabsContent>
           <TabsContent value="secretarias">
@@ -237,7 +241,7 @@ export const Form = (data: Partial<tConsultorioFormData>) => {
               isPending={isPendingSecretarias}
               itens={secretariasWatch}
               fieldForm="secretarias"
-              fieldLabel="secretaria"
+              fieldLabel={tFieldLabels('secretary')}
             />
           </TabsContent>
           <TabsContent value="entrega" className="flex flex-col gap-6">

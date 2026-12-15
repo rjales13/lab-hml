@@ -1,4 +1,6 @@
 import { useController, useFormContext } from 'react-hook-form';
+import { useErrorMessage } from '@/hooks/use-error-message';
+import { useTranslations } from 'next-intl';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
@@ -40,6 +42,8 @@ export const ControlledComboBox = ({
   disabled,
   onChange,
 }: iControlledComboBoxProps) => {
+  const translateError = useErrorMessage();
+  const t = useTranslations('common');
   const { control } = useFormContext();
   const { field, fieldState } = useController({ name, control });
 
@@ -89,7 +93,7 @@ export const ControlledComboBox = ({
             >
               {value
                 ? itens.find(({ id }) => id === value)?.value
-                : 'Selecione'}
+                : t('select')}
               <ChevronsUpDown className="opacity-50" />
             </Button>
           </PopoverTrigger>
@@ -97,7 +101,7 @@ export const ControlledComboBox = ({
             <Command>
               <CommandInput placeholder={placeholder} className="h-9" />
               <CommandList>
-                <CommandEmpty>Não há registos</CommandEmpty>
+                <CommandEmpty>{t('noRecordsCombo')}</CommandEmpty>
                 <CommandGroup>
                   {itens.map(({ id, value }) => (
                     <CommandItem
@@ -122,7 +126,9 @@ export const ControlledComboBox = ({
         </Popover>
       )}
       {fieldState.error && (
-        <p className="text-sm text-red-500">{fieldState.error.message}</p>
+        <p className="text-sm text-red-500">
+          {translateError(fieldState.error.message)}
+        </p>
       )}
     </div>
   );

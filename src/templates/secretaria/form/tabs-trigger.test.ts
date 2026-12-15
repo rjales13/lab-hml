@@ -3,9 +3,9 @@ import { TABS } from './tabs-trigger';
 
 describe('secretaria form tabs', () => {
   it('provides data and phone sections in order', () => {
-    expect(TABS.map(({ value, description }) => ({ value, description }))).toEqual([
-      { value: 'dados', description: 'Dados' },
-      { value: 'telefones', description: 'Telefones' },
+    expect(TABS.map(({ value }) => ({ value }))).toEqual([
+      { value: 'dados' },
+      { value: 'telefones' },
     ]);
   });
 });

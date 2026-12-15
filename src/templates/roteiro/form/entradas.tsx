@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { iRoteiroEntradas } from '@/models/roteiro-entradas';
 import { EmptyData } from '@/components/empty-data';
+import { useTranslations } from 'next-intl';
 
 interface iServicoItens {
   id: string;
@@ -51,6 +52,8 @@ export const Entradas = ({
   handleOnPrint,
   handleOnEntregue,
 }: iEntradaProps) => {
+  const t = useTranslations('roteiroEntradas');
+  const tFields = useTranslations('fields');
   const [groupedCheckedItems, setGroupedCheckedItems] =
     useState<iRoteiroEntradas[]>(itensSaved);
 
@@ -142,11 +145,7 @@ export const Entradas = ({
           size="sm"
           disabled={!groupedCheckedItems.length}
           onClick={handleOnEntregue}
-          title={
-            entregue
-              ? 'Clique para remover entrega'
-              : 'Clique para confirmar entrega'
-          }
+          title={entregue ? t('removeDelivery') : t('confirmDelivery')}
         >
           {entregue ? <Undo /> : <CheckCheck />}
         </Button>
@@ -157,7 +156,7 @@ export const Entradas = ({
           className="h-10 w-auto cursor-pointer border-2 text-blue-950 transition-shadow duration-300 hover:bg-gray-50"
           disabled={!groupedCheckedItems.length || isLoadingPrint}
           onClick={handleOnPrint}
-          title="imprimir"
+          title={t('print')}
         >
           <Printer />
         </Button>
@@ -192,19 +191,19 @@ export const Entradas = ({
                     <div className="grid grid-cols-[auto,1fr] gap-x-3 gap-y-2 text-sm">
                       <div>
                         <span className="text-muted-foreground text-xs">
-                          Consultório
+                          {tFields('clinic')}
                         </span>
                         <p className="font-medium">{consultorio ?? '—'}</p>
                       </div>
                       <div>
                         <span className="text-muted-foreground text-xs">
-                          Dentista
+                          {tFields('dentist')}
                         </span>
                         <p className="font-medium">{dentista ?? '—'}</p>
                       </div>
                       <div>
                         <span className="text-muted-foreground text-xs">
-                          Paciente
+                          {tFields('patient')}
                         </span>
                         <p className="font-medium">{paciente ?? '—'}</p>
                       </div>
@@ -216,12 +215,11 @@ export const Entradas = ({
                     <div className="flex items-center gap-2 border-b pb-2">
                       <Wrench className="text-primary h-5 w-5" />
                       <span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
-                        Serviços Disponíveis
+                        {t('availableServices')}
                       </span>
                       {servicos?.length > 0 && (
                         <span className="bg-primary/10 text-primary ml-auto rounded-full px-2 py-0.5 text-xs font-semibold">
-                          {servicos.length}{' '}
-                          {servicos.length === 1 ? 'item' : 'itens'}
+                          {t('itemCount', { count: servicos.length })}
                         </span>
                       )}
                     </div>
@@ -254,7 +252,7 @@ export const Entradas = ({
                     ) : (
                       <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed p-4 text-center">
                         <p className="text-muted-foreground mt-1 text-sm">
-                          Nenhum serviço cadastrado
+                          {t('noServices')}
                         </p>
                       </div>
                     )}

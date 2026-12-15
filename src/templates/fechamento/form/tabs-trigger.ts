@@ -1,7 +1,8 @@
 import { DollarSign, SquarePen, TriangleAlert } from 'lucide-react';
+import type { iTab } from '@/models/tab';
 
-export const TABS = [
-  { value: 'dados', description: 'Dados', icon: SquarePen },
-  { value: 'descontos', description: 'Descontos', icon: DollarSign },
-  { value: 'observacao', description: 'Observação', icon: TriangleAlert },
+export const TABS: iTab[] = [
+  { value: 'dados', icon: SquarePen },
+  { value: 'descontos', icon: DollarSign },
+  { value: 'observacao', icon: TriangleAlert },
 ];

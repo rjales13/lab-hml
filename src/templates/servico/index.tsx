@@ -4,13 +4,16 @@ import { Wrench } from 'lucide-react';
 import { getAll } from '@/app/actions';
 import { Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { getTranslations } from 'next-intl/server';
+import { useTranslations } from 'next-intl';
 
 export const ServicoListTemplate = () => {
+  const t = useTranslations('entities.servico');
   return (
     <>
       <AboutSection
-        title="Listagem de Serviços"
-        subtitle="Veja todos os serviços cadastrados"
+        title={t('listTitle')}
+        subtitle={t('listSubtitle')}
         icon={Wrench}
       />
       <div className="m-auto lg:w-4xl">
@@ -23,6 +26,7 @@ export const ServicoListTemplate = () => {
 };
 
 export async function ServicoDataTable() {
+  const t = await getTranslations('entities.servico');
   const result = await getAll({
     modelKey: 'servico',
     fields: ['nome'] as const,
@@ -35,7 +39,7 @@ export async function ServicoDataTable() {
       linkableFields={['nome']}
       linkBasePath="servico"
       filterableField="nome"
-      filterPlaceholder="Filtrar nomes..."
+      filterPlaceholder={t('filter')}
     />
   );
 }

@@ -31,8 +31,12 @@ import { ScrollToTop } from '@/components/scroll-to-top';
 import { ConfirmationDialog } from '@/components/confirmation-dialog';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { useTranslations } from 'next-intl';
 
 export const Form = (data: Partial<tEntradaFormData>) => {
+  const t = useTranslations('entradaForm');
+  const tCommon = useTranslations('common');
+  const tTabs = useTranslations('tabs');
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [valoresType, setValoresType] = useState('');
   const [refreshKey, setRefreshKey] = useState(0);
@@ -97,9 +101,7 @@ export const Form = (data: Partial<tEntradaFormData>) => {
 
   const handlePrint = async (entradas: iPdfEntradasItens[]) => {
     if (!selectedConsultorio || !selectedDentista || !pacienteWatch) {
-      toast.error(
-        'Selecione o consultório, dentista e paciente para imprimir a(s) entrada(s).'
-      );
+      toast.error(t('selectToPrint'));
       return;
     }
 
@@ -127,9 +129,7 @@ export const Form = (data: Partial<tEntradaFormData>) => {
 
   const handleValores = () => {
     if (!selectedDentista) {
-      toast.error(
-        'Selecione um dentista para atualizar os valores dos serviços.'
-      );
+      toast.error(t('selectDentist'));
       return;
     }
     if (!isLoadingValoresData) setIsDialogOpen(true);
@@ -218,9 +218,9 @@ export const Form = (data: Partial<tEntradaFormData>) => {
       <ConfirmationDialog
         open={isDialogOpen}
         onOpenChange={setIsDialogOpen}
-        title="Valores dos serviços"
-        description="Escolha os valores a serem usados para os serviços desta entrada."
-        cancelText="Fechar"
+        title={t('valuesTitle')}
+        description={t('valuesDescription')}
+        cancelText={tCommon('close')}
       >
         <RadioGroup
           defaultValue={valoresType}
@@ -233,7 +233,7 @@ export const Form = (data: Partial<tEntradaFormData>) => {
               id="sem-nota"
               className="cursor-pointer"
             />
-            <Label htmlFor="sem-nota">Sem nota</Label>
+            <Label htmlFor="sem-nota">{t('noInvoice')}</Label>
           </div>
           <div className="flex items-center gap-3">
             <RadioGroupItem
@@ -241,7 +241,7 @@ export const Form = (data: Partial<tEntradaFormData>) => {
               id="com-nota"
               className="cursor-pointer"
             />
-            <Label htmlFor="com-nota">Com nota</Label>
+            <Label htmlFor="com-nota">{t('withInvoice')}</Label>
           </div>
           <div className="flex items-center gap-3">
             <RadioGroupItem
@@ -249,7 +249,7 @@ export const Form = (data: Partial<tEntradaFormData>) => {
               id="unicid"
               className="cursor-pointer"
             />
-            <Label htmlFor="unicid">Unicid</Label>
+            <Label htmlFor="unicid">{t('unicid')}</Label>
           </div>
           <div className="flex items-center gap-3">
             <RadioGroupItem
@@ -257,7 +257,7 @@ export const Form = (data: Partial<tEntradaFormData>) => {
               id="pinheros"
               className="cursor-pointer"
             />
-            <Label htmlFor="pinheros">Pinheiros</Label>
+            <Label htmlFor="pinheros">{t('pinheiros')}</Label>
           </div>
         </RadioGroup>
       </ConfirmationDialog>
@@ -292,7 +292,7 @@ export const Form = (data: Partial<tEntradaFormData>) => {
                     }
                   >
                     <Icon className="text-blue-400" />
-                    <span className="hidden lg:block">{tab.description}</span>
+                    <span className="hidden lg:block">{tTabs(tab.value)}</span>
                   </TabsTrigger>
                 );
               })}

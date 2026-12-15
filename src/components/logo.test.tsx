@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render } from '@testing-library/react';
+import { testIntl } from '@/test/intl';
 import { Logo } from './logo';
 
 // Mock next/link
@@ -24,8 +25,8 @@ describe('Logo', () => {
 
     const image = container.querySelector('img');
     expect(image).toBeInTheDocument();
-    expect(new URL(image!.src).searchParams.get('url')).toBe('/lm.png');
-    expect(image).toHaveAttribute('alt', 'Laboratorio Marcelo');
+    expect(new URL(image!.src).searchParams.get('url')).toBe('/logo.png');
+    expect(image).toHaveAttribute('alt', 'Laboratório');
   });
 
   it('renders image with correct dimensions', () => {
@@ -36,24 +37,48 @@ describe('Logo', () => {
     expect(image).toHaveAttribute('height', '300');
   });
 
+  it.each([
+    ['pt', 'Laboratório'],
+    ['en', 'Laboratory'],
+    ['de', 'Labor'],
+  ] as const)('shows the name in the active language (%s)', (locale, name) => {
+    testIntl.locale = locale;
+    const { container } = render(<Logo />);
+
+    expect(container.querySelector('span')).toHaveTextContent(name);
+    expect(container.querySelector('img')).toHaveAttribute('alt', name);
+  });
+
   it('renders logo text', () => {
     const { container } = render(<Logo />);
 
-    expect(container.textContent).toContain('Laboratório Marcelo');
+    expect(container.textContent).toContain('Laboratório');
   });
 
   it('applies correct styling classes to link', () => {
     const { container } = render(<Logo />);
 
     const link = container.querySelector('a');
-    expect(link).toHaveClass('flex', 'items-center', 'gap-4', 'text-blue-950', 'bg-clip-text');
+    expect(link).toHaveClass(
+      'flex',
+      'items-center',
+      'gap-4',
+      'text-blue-950',
+      'bg-clip-text'
+    );
   });
 
   it('applies correct styling to image container', () => {
     const { container } = render(<Logo />);
 
     const imageDiv = container.querySelector('.w-12');
-    expect(imageDiv).toHaveClass('w-12', 'h-12', 'rounded-full', 'overflow-hidden', 'shrink-0');
+    expect(imageDiv).toHaveClass(
+      'w-12',
+      'h-12',
+      'rounded-full',
+      'overflow-hidden',
+      'shrink-0'
+    );
   });
 
   it('applies object-cover class to image', () => {
@@ -82,7 +107,7 @@ describe('Logo', () => {
     const { container } = render(<Logo />);
 
     const image = container.querySelector('img');
-    expect(image?.getAttribute('alt')).toBe('Laboratorio Marcelo');
+    expect(image?.getAttribute('alt')).toBe('Laboratório');
   });
 
   it('renders both image and text in a flex container', () => {

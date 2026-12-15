@@ -1,0 +1,437 @@
+{
+  "errors": {
+    "required": "Pflichtfeld.",
+    "invalid": "Ungültiges Feld.",
+    "invalidEmail": "Ungültige E-Mail-Adresse.",
+    "invalidCPF": "Ungültige CPF.",
+    "invalidCEP": "Ungültige CEP.",
+    "errorCEPToFetch": "Fehler beim Abrufen der CEP.",
+    "cepNotFound": "CEP nicht gefunden.",
+    "notFound": "Datensatz nicht gefunden.",
+    "notSaved": "Der Datensatz muss zuerst gespeichert werden",
+    "dateNotFound": "Datum nicht gefunden.",
+    "genericError": "Es ist ein Fehler aufgetreten. Bitte versuchen Sie es später erneut.",
+    "errorCreating": "Fehler beim Erstellen",
+    "errorGetting": "Fehler beim Laden der Liste",
+    "errorDeleting": "Fehler beim Löschen",
+    "errorUpdating": "Fehler beim Aktualisieren",
+    "errorPrinting": "Fehler beim Drucken",
+    "errorGeneric": "Fehler bei der Verarbeitung",
+    "errorDownloading": "Fehler beim Herunterladen",
+    "uppercase": "Das Passwort muss mindestens einen Großbuchstaben enthalten.",
+    "lowercase": "Das Passwort muss mindestens einen Kleinbuchstaben enthalten.",
+    "number": "Das Passwort muss mindestens eine Zahl enthalten.",
+    "specialCharacter": "Das Passwort muss mindestens ein Sonderzeichen enthalten (z. B. !@#$%^&*).",
+    "minPasswordLength": "Das Passwort muss mindestens 8 Zeichen lang sein.",
+    "invalidLogin": "Ungültige E-Mail-Adresse oder ungültiges Passwort. Bitte versuchen Sie es erneut.",
+    "passwordsDontMatch": "Die Passwörter stimmen nicht überein.",
+    "dashboardMetrics": "Fehler beim Laden der Dashboard-Kennzahlen"
+  },
+  "success": {
+    "adicionado": "Datensatz erfolgreich hinzugefügt!",
+    "editado": "Datensatz erfolgreich bearbeitet!",
+    "deletado": "Datensatz erfolgreich entfernt!",
+    "fechamento": "Abschluss erfolgreich durchgeführt!",
+    "unfechamento": "Abschluss erfolgreich rückgängig gemacht!"
+  },
+  "info": {
+    "disabledSaveOrDelete": "Kehren Sie zum Tab „Daten“ zurück, um zu speichern oder zu löschen!",
+    "saveReminder": "Vergessen Sie nicht, das Formular nach Änderungen an den Einträgen zu speichern."
+  },
+  "nav": {
+    "home": {
+      "title": "Startseite",
+      "description": "Startseite"
+    },
+    "consultorio": {
+      "title": "Praxen",
+      "description": "Praxisverwaltung"
+    },
+    "dentista": {
+      "title": "Zahnärzte",
+      "description": "Zahnärzteverwaltung"
+    },
+    "especialidade": {
+      "title": "Fachgebiete",
+      "description": "Fachgebietsverwaltung"
+    },
+    "secretaria": {
+      "title": "Sekretärinnen",
+      "description": "Sekretariatsverwaltung"
+    },
+    "funcao": {
+      "title": "Funktionen",
+      "description": "Funktionsverwaltung"
+    },
+    "funcionario": {
+      "title": "Mitarbeiter",
+      "description": "Mitarbeiterverwaltung"
+    },
+    "servico": {
+      "title": "Leistungen",
+      "description": "Leistungsverwaltung"
+    },
+    "entrada": {
+      "title": "Aufträge",
+      "description": "Auftragserfassung"
+    },
+    "roteiro": {
+      "title": "Lieferrouten",
+      "description": "Lieferroutenplanung"
+    },
+    "fechamento": {
+      "title": "Monatsabschluss",
+      "description": "Monatsabschluss"
+    }
+  },
+  "header": {
+    "greeting": "Hallo {name}",
+    "logout": "Abmelden",
+    "language": "Sprache"
+  },
+  "sidebar": {
+    "title": "Menü",
+    "description": "Wählen Sie unten eine Option zum Navigieren"
+  },
+  "login": {
+    "restrictedArea": "Geschützter Laborbereich",
+    "welcomeBack": "Willkommen zurück",
+    "welcomeBackDescription": "Geben Sie Ihre Zugangsdaten ein, um auf das System zuzugreifen.",
+    "createAccountTitle": "Konto erstellen",
+    "createAccountDescription": "Geben Sie Ihre Daten ein, um ein neues Konto zu erstellen.",
+    "nameLabel": "Name",
+    "namePlaceholder": "Geben Sie Ihren vollständigen Namen ein",
+    "emailLabel": "E-Mail",
+    "emailPlaceholder": "z. B. csp@gmail.com",
+    "passwordLabel": "Passwort",
+    "passwordPlaceholder": "Geben Sie Ihr Passwort ein",
+    "confirmPasswordLabel": "Passwort bestätigen",
+    "confirmPasswordPlaceholder": "Passwort wiederholen",
+    "hidePassword": "Passwort verbergen",
+    "showPassword": "Passwort anzeigen",
+    "createNewAccount": "Neues Konto erstellen",
+    "haveAccount": "Sie haben bereits ein Konto?",
+    "forgotPassword": "Passwort vergessen?",
+    "submit": "Anmelden",
+    "submitting": "Anmeldung läuft...",
+    "createAccount": "Konto erstellen",
+    "creatingAccount": "Konto wird erstellt...",
+    "loginSuccess": "Erfolgreich angemeldet!",
+    "accountCreated": "Konto erfolgreich erstellt! Wenden Sie sich an den Administrator, um es zu aktivieren.",
+    "logoAlt": "Logo"
+  },
+  "common": {
+    "brand": "Labor",
+    "cancel": "Abbrechen",
+    "confirm": "Bestätigen",
+    "areYouSure": "Möchten Sie wirklich fortfahren?",
+    "cannotUndo": "Diese Aktion kann nicht rückgängig gemacht werden!",
+    "noRecords": "Keine Einträge...",
+    "noRecordsShort": "Keine Einträge!",
+    "save": "Speichern",
+    "close": "Schließen",
+    "filter": "Filtern...",
+    "clickToSearch": "Hier klicken, um zu suchen",
+    "select": "Auswählen",
+    "noRecordsCombo": "Keine Einträge",
+    "user": "Benutzer",
+    "notFound": "Nicht gefunden",
+    "yes": "ja",
+    "no": "nein"
+  },
+  "navigation": {
+    "home": "startseite",
+    "voltar": "zurück",
+    "salvar": "speichern",
+    "deletar": "löschen",
+    "print": "drucken",
+    "refresh": "aktualisieren"
+  },
+  "breadcrumb": {
+    "main": "Start",
+    "list": "Liste",
+    "form": "Eintrag"
+  },
+  "table": {
+    "back": "zurück",
+    "goHome": "zur Startseite",
+    "insert": "neuen Eintrag hinzufügen",
+    "showing": "Anzeige",
+    "of": "von",
+    "active": "Aktiv"
+  },
+  "columns": {
+    "nome": "Name",
+    "data": "Datum",
+    "created_at": "Erstellt am",
+    "entregue": "Geliefert",
+    "consultorio": "Praxis",
+    "dentista": "Zahnarzt",
+    "paciente": "Patient",
+    "cobrança": "Abrechnung"
+  },
+  "list": {
+    "insert": "neuen Eintrag hinzufügen",
+    "edit": "Bearbeiten",
+    "delete": "Löschen"
+  },
+  "sheet": {
+    "add": "{field} hinzufügen",
+    "enter": "Geben Sie unten den Wert für „{field}“ ein"
+  },
+  "filters": {
+    "pending": "Ausstehend",
+    "pendingTitle": "ausstehend",
+    "all": "Alle",
+    "allTitle": "alle",
+    "updating": "Filter werden aktualisiert...",
+    "month": "Monat",
+    "year": "Jahr",
+    "byDate": "Nach Datum filtern",
+    "yes": "Ja",
+    "yesTitle": "ja",
+    "no": "Nein",
+    "noTitle": "nein"
+  },
+  "fechamentoCard": {
+    "open": "Offen",
+    "closed": "Abgeschlossen",
+    "view": "Ansehen",
+    "downloading": "PDF wird heruntergeladen...",
+    "download": "PDF herunterladen",
+    "starting": "Abschluss wird gestartet...",
+    "start": "Abschluss starten",
+    "reverting": "Abschluss wird rückgängig gemacht...",
+    "revert": "Abschluss rückgängig machen"
+  },
+  "entities": {
+    "especialidade": {
+      "listTitle": "Fachgebiete",
+      "listSubtitle": "Alle erfassten Fachgebiete ansehen",
+      "formTitle": "Fachgebiet",
+      "formSubtitle": "Erfassen Sie die Angaben zum Fachgebiet",
+      "filter": "Namen filtern..."
+    },
+    "funcao": {
+      "listTitle": "Funktionen",
+      "listSubtitle": "Alle erfassten Funktionen ansehen",
+      "formTitle": "Funktion",
+      "formSubtitle": "Erfassen Sie die Angaben zur Funktion",
+      "filter": "Namen filtern..."
+    },
+    "secretaria": {
+      "listTitle": "Sekretärinnen",
+      "listSubtitle": "Alle erfassten Sekretärinnen ansehen",
+      "formTitle": "Sekretärinnen",
+      "formSubtitle": "Erfassen Sie die Angaben zur Sekretärin",
+      "filter": "Namen filtern..."
+    },
+    "dentista": {
+      "listTitle": "Zahnärzte",
+      "listSubtitle": "Alle erfassten Zahnärzte ansehen",
+      "formTitle": "Zahnärzte",
+      "formSubtitle": "Erfassen Sie die Angaben zum Zahnarzt",
+      "filter": "Namen filtern..."
+    },
+    "servico": {
+      "listTitle": "Leistungen",
+      "listSubtitle": "Alle erfassten Leistungen ansehen",
+      "formTitle": "Leistungen",
+      "formSubtitle": "Erfassen Sie die Angaben zur Leistung",
+      "filter": "Namen filtern..."
+    },
+    "funcionario": {
+      "listTitle": "Mitarbeiter",
+      "listSubtitle": "Alle erfassten Mitarbeiter ansehen",
+      "formTitle": "Mitarbeiter",
+      "formSubtitle": "Erfassen Sie die Angaben zum Mitarbeiter",
+      "filter": "Namen filtern..."
+    },
+    "consultorio": {
+      "listTitle": "Praxen",
+      "listSubtitle": "Alle erfassten Praxen ansehen",
+      "formTitle": "Praxen",
+      "formSubtitle": "Erfassen Sie die Angaben zur Praxis",
+      "filter": "Namen filtern..."
+    },
+    "roteiro": {
+      "listTitle": "Lieferrouten",
+      "listSubtitle": "Alle erfassten Lieferrouten ansehen",
+      "formTitle": "Lieferrouten",
+      "formSubtitle": "Erfassen Sie die Angaben zur Lieferroute",
+      "filter": "Daten filtern..."
+    },
+    "entrada": {
+      "listTitle": "Aufträge",
+      "listSubtitle": "Alle erfassten Aufträge ansehen",
+      "formTitle": "Aufträge",
+      "formSubtitle": "Erfassen Sie die Angaben zum Auftrag",
+      "filter": "Patienten filtern..."
+    },
+    "fechamento": {
+      "listTitle": "Abschlussliste",
+      "listSubtitle": "Alle erfassten Abschlüsse ansehen",
+      "formTitle": "Abschluss",
+      "formSubtitle": "Angaben zum ausgewählten Abschluss",
+      "filter": "Daten filtern...",
+      "panelTitle": "Abschlussübersicht",
+      "panelSubtitle": "Alle erfassten Abschlüsse ansehen"
+    }
+  },
+  "fields": {
+    "name": "Name",
+    "email": "E-Mail",
+    "cro": "CRO",
+    "cep": "CEP",
+    "address": "Adresse",
+    "number": "Nummer",
+    "state": "Bundesstaat",
+    "city": "Stadt",
+    "district": "Stadtteil",
+    "complement": "Adresszusatz",
+    "observation": "Bemerkung",
+    "billing": "Abrechnung",
+    "billingClinic": "Praxis",
+    "billingDentist": "Zahnarzt",
+    "rg": "RG",
+    "cpf": "CPF",
+    "birthDate": "Geburtsdatum",
+    "admissionDate": "Eintrittsdatum",
+    "terminationDate": "Austrittsdatum",
+    "date": "Datum",
+    "example": "z. B. {value}",
+    "fillCep": "CEP eingeben, um zu suchen",
+    "fillCepAddress": "CEP eingeben, um die Adresse zu suchen",
+    "examples": {
+      "clinicHours": "Praxis geöffnet von 8 bis 18 Uhr",
+      "landmark": "Neben der Bäckerei",
+      "employeeNote": "Mitarbeiter verantwortlich für den Empfang",
+      "deliveryHours": "Lieferung von 8 bis 18 Uhr",
+      "intakeNote": "Anmerkungen zum Auftrag",
+      "discountNote": "10 % Rabatt bei Vorauszahlung",
+      "service": "Zahnprothese",
+      "specialty": "Allgemeine Chirurgie",
+      "role": "Zahntechniker",
+      "clinic": "Praxis São Paulo",
+      "patient": "Max Mustermann"
+    },
+    "clinic": "Praxis",
+    "dentist": "Zahnarzt",
+    "patient": "Patient",
+    "searchClinic": "Praxis suchen",
+    "searchDentist": "Zahnarzt suchen"
+  },
+  "fieldLabels": {
+    "phone": "Telefonnummer",
+    "dentist": "Zahnarzt",
+    "specialty": "Fachgebiet",
+    "secretary": "Sekretärin",
+    "role": "Funktion",
+    "valueNoInvoice": "Wert ohne Rechnung",
+    "valueInvoice": "Wert mit Rechnung",
+    "valueUnicid": "Unicid-Wert",
+    "valuePinheros": "Pinheiros-Wert",
+    "discount": "Rabatt"
+  },
+  "tabs": {
+    "dados": "Daten",
+    "telefones": "Telefonnummern",
+    "especialidades": "Fachgebiete",
+    "funcoes": "Funktionen",
+    "entradas": "Aufträge",
+    "dentistas": "Zahnärzte",
+    "secretarias": "Sekretärinnen",
+    "entrega": "Lieferdaten",
+    "servicos": "Leistungen",
+    "valor_sem_nota": "Werte ohne Rechnung",
+    "valor_com_nota": "Werte mit Rechnung",
+    "valor_unicid": "Unicid-Werte",
+    "valor_pinheros": "Pinheiros-Werte",
+    "descontos": "Rabatte",
+    "observacao": "Bemerkung"
+  },
+  "fechamentoDashboard": {
+    "total": "Gesamtsumme",
+    "totalWithDiscount": "Summe nach Rabatt(en)",
+    "observation": "Bemerkung",
+    "clinicNotFound": "Praxis nicht gefunden",
+    "dentistNotFound": "Zahnarzt nicht gefunden",
+    "date": "Datum",
+    "service": "Leistung",
+    "quantity": "Menge",
+    "value": "Wert",
+    "repetition": "Wiederholung",
+    "discount": "Rabatt",
+    "subtotal": "Zwischensumme"
+  },
+  "roteiroEntradas": {
+    "confirmDelivery": "Klicken, um die Lieferung zu bestätigen",
+    "removeDelivery": "Klicken, um die Lieferung zu entfernen",
+    "print": "drucken",
+    "availableServices": "Verfügbare Leistungen",
+    "itemCount": "{count, plural, one {# Position} other {# Positionen}}",
+    "noServices": "Keine Leistungen erfasst"
+  },
+  "entradaServicos": {
+    "uncheckAll": "Auswahl aufheben",
+    "checkAll": "alle auswählen",
+    "print": "drucken",
+    "updateValues": "Werte aktualisieren",
+    "insert": "neuen Eintrag hinzufügen",
+    "delivered": "Geliefert",
+    "removeExit": "Ausgang entfernen",
+    "applyExit": "Ausgang erfassen",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "sheetTitle": "Leistungen hinzufügen",
+    "sheetDescription": "Geben Sie die Daten in den Feldern unten ein",
+    "service": "Leistung",
+    "quantity": "Menge",
+    "repetition": "Wiederholung %",
+    "value": "Wert",
+    "discount": "Rabatt",
+    "employee": "Mitarbeiter",
+    "forecastDate": "Voraussichtliches Datum",
+    "valuePlaceholder": "Leistung auswählen, um den Wert zu laden",
+    "quantityBadge": "Menge: {value}",
+    "repetitionBadge": "Wiederholung: {value} %",
+    "valueBadge": "Wert: {value}",
+    "discountBadge": "Rabatt: {value}",
+    "forecastBadge": "Voraussichtlich: {value}"
+  },
+  "entradaForm": {
+    "valuesTitle": "Leistungswerte",
+    "valuesDescription": "Wählen Sie die Werte aus, die für die Leistungen dieses Auftrags verwendet werden.",
+    "noInvoice": "Ohne Rechnung",
+    "withInvoice": "Mit Rechnung",
+    "unicid": "Unicid",
+    "pinheiros": "Pinheiros",
+    "selectToPrint": "Wählen Sie Praxis, Zahnarzt und Patient aus, um den Auftrag/die Aufträge zu drucken.",
+    "selectDentist": "Wählen Sie einen Zahnarzt aus, um die Leistungswerte zu aktualisieren."
+  },
+  "home": {
+    "title": "Dashboard",
+    "subtitle": "{period} • Letzte Aktualisierung: {updated}",
+    "currentOperation": "Laufender Betrieb",
+    "inProductionTitle": "Leistungen in Produktion",
+    "inProductionNote": "Dieser Block steht getrennt von den gefilterten Karten, da er zeigt, was gerade in Echtzeit offen ist.",
+    "inProduction": "In Produktion",
+    "late": "Überfällig",
+    "route": "Lieferroute",
+    "openBilling": "Offene Abrechnung",
+    "readyToBill": "{count, plural, one {# Leistung abrechnungsbereit} other {# Leistungen abrechnungsbereit}}",
+    "lastClosing": "Letzter Abschluss:",
+    "monthEntries": "Aufträge des Monats",
+    "monthEntriesSubtitle": "Aufträge insgesamt im gewählten Zeitraum",
+    "period": "Zeitraum",
+    "monthDeliveries": "Lieferungen des Monats",
+    "pendingExits": "{count, plural, one {# Ausgang wartet auf Abschluss} other {# Ausgänge warten auf Abschluss}}",
+    "progress": "Fortschritt",
+    "completed": "{count} Abgeschlossen",
+    "remaining": "{count} Offen",
+    "updating": "Dashboard wird aktualisiert..."
+  },
+  "notFoundPage": {
+    "message": "Seite nicht gefunden"
+  }
+}

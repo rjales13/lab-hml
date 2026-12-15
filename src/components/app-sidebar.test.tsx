@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { AppSidebar } from './app-sidebar';
 
 // Mock next/link
@@ -9,24 +9,6 @@ vi.mock('next/link', () => ({
       {children}
     </a>
   ),
-}));
-
-// Mock features data
-vi.mock('@/data/features', () => ({
-  features: [
-    {
-      title: 'Dashboard',
-      icon: () => <span>DashboardIcon</span>,
-      link: '/dashboard',
-      adminOnly: false,
-    },
-    {
-      title: 'Admin Panel',
-      icon: () => <span>AdminIcon</span>,
-      link: '/admin',
-      adminOnly: true,
-    },
-  ],
 }));
 
 // Mock UI components
@@ -114,26 +96,29 @@ describe('AppSidebar', () => {
   });
 
   it('shows only non-admin features when isAdmin is false', () => {
-    const { container } = render(<AppSidebar isAdmin={false} />);
+    render(<AppSidebar isAdmin={false} />);
 
-    const cards = container.querySelectorAll('[data-testid="card"]');
-    // Should only show dashboard (1 feature)
-    expect(cards.length).toBe(1);
+    expect(screen.getByText('Consultórios')).toBeInTheDocument();
+    expect(screen.queryByText('Fechamento')).not.toBeInTheDocument();
   });
 
   it('shows all features when isAdmin is true', () => {
-    const { container } = render(<AppSidebar isAdmin={true} />);
+    render(<AppSidebar isAdmin={true} />);
 
-    const cards = container.querySelectorAll('[data-testid="card"]');
-    // Should show both dashboard and admin panel (2 features)
-    expect(cards.length).toBe(2);
+    expect(screen.getByText('Consultórios')).toBeInTheDocument();
+    expect(screen.getByText('Fechamento')).toBeInTheDocument();
   });
 
   it('renders feature cards with titles', () => {
     const { container } = render(<AppSidebar isAdmin={false} />);
 
-    const title = container.querySelector('h3');
-    expect(title?.textContent).toContain('Dashboard');
+    const titles = Array.from(container.querySelectorAll('h3')).map(
+      (title) => title.textContent
+    );
+    expect(titles[0]).toBe('Home');
+    expect(titles.slice(1)).toEqual(
+      [...titles.slice(1)].sort((a, b) => (a ?? '').localeCompare(b ?? '', 'pt'))
+    );
   });
 
   it('renders with absolute positioning', () => {

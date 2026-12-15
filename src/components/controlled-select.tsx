@@ -1,4 +1,6 @@
 import { useController, useFormContext } from 'react-hook-form';
+import { useErrorMessage } from '@/hooks/use-error-message';
+import { useTranslations } from 'next-intl';
 import { Label } from '@/components/ui/label';
 import {
   Select,
@@ -37,6 +39,8 @@ export const ControlledSelect = ({
   loading,
   onChange,
 }: iControlledSelectProps) => {
+  const translateError = useErrorMessage();
+  const t = useTranslations('common');
   const { control } = useFormContext();
   const { field, fieldState } = useController({ name, control });
 
@@ -60,7 +64,7 @@ export const ControlledSelect = ({
             id={name}
             className={cn('hover:bg-accent', className)}
           >
-            <SelectValue placeholder="Selecione" />
+            <SelectValue placeholder={t('select')} />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
@@ -75,7 +79,9 @@ export const ControlledSelect = ({
         </Select>
       )}
       {fieldState.error && (
-        <p className="text-sm text-red-500">{fieldState.error.message}</p>
+        <p className="text-sm text-red-500">
+          {translateError(fieldState.error.message)}
+        </p>
       )}
     </div>
   );

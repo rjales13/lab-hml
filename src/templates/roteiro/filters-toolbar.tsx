@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useTransition } from 'react';
+import { useTranslations } from 'next-intl';
 
 export type tRoteiroFilter = 'all' | 'sim' | 'nao';
 
@@ -21,6 +22,7 @@ export function RoteiroFiltersToolbar({
   filter,
   createdAtFilter,
 }: iRoteiroFiltersToolbarProps) {
+  const t = useTranslations('filters');
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
   const pathname = usePathname();
@@ -63,7 +65,7 @@ export function RoteiroFiltersToolbar({
                 filter === 'sim' &&
                   'border-slate-900 bg-white text-slate-900 shadow-sm hover:bg-white'
               )}
-              title="sim"
+              title={t('yesTitle')}
               onClick={() => navigateWithParams({ nextFilter: 'sim' })}
             >
               {isPending && filter !== 'sim' ? (
@@ -71,7 +73,7 @@ export function RoteiroFiltersToolbar({
               ) : (
                 <span className="text-base">✓</span>
               )}
-              Sim
+              {t('yes')}
             </Button>
 
             <Button
@@ -83,7 +85,7 @@ export function RoteiroFiltersToolbar({
                 filter === 'nao' &&
                   'border-slate-900 bg-white text-slate-900 shadow-sm hover:bg-white'
               )}
-              title="nao"
+              title={t('noTitle')}
               onClick={() => navigateWithParams({ nextFilter: 'nao' })}
             >
               {isPending && filter !== 'nao' ? (
@@ -91,7 +93,7 @@ export function RoteiroFiltersToolbar({
               ) : (
                 <span className="text-base">—</span>
               )}
-              Não
+              {t('no')}
             </Button>
 
             <Button
@@ -103,7 +105,7 @@ export function RoteiroFiltersToolbar({
                 filter === 'all' &&
                   'border-slate-900 bg-white text-slate-900 shadow-sm hover:bg-white'
               )}
-              title="todas"
+              title={t('allTitle')}
               onClick={() => navigateWithParams({ nextFilter: 'all' })}
             >
               {isPending && filter !== 'all' ? (
@@ -111,7 +113,7 @@ export function RoteiroFiltersToolbar({
               ) : (
                 <span className="text-base">×</span>
               )}
-              Todas
+              {t('all')}
             </Button>
           </div>
         </div>
@@ -144,7 +146,7 @@ export function RoteiroFiltersToolbar({
       {isPending && (
         <div className="mt-3 flex items-center justify-end gap-2 text-sm font-medium text-slate-500">
           <span className="inline-flex h-4 w-4 animate-spin rounded-full border-2 border-slate-400 border-t-transparent" />
-          Atualizando filtros...
+          {t('updating')}
         </div>
       )}
     </div>

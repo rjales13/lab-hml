@@ -33,6 +33,25 @@ import {
 import Link from 'next/link';
 import { EmptyData } from './empty-data';
 import { usePathname } from 'next/navigation';
+import { useLocale, useTranslations } from 'next-intl';
+import { intlLocales } from '@/i18n/config';
+import type pt from '../../messages/pt.json';
+
+type ColumnKey = keyof typeof pt.columns;
+
+const COLUMN_KEYS = [
+  'nome',
+  'data',
+  'created_at',
+  'entregue',
+  'consultorio',
+  'dentista',
+  'paciente',
+  'cobrança',
+] as const satisfies readonly ColumnKey[];
+
+const isColumnKey = (key: string): key is ColumnKey =>
+  (COLUMN_KEYS as readonly string[]).includes(key);
 
 interface iDataTableProps<TData> {
   data: TData[];
@@ -46,22 +65,22 @@ interface iDataTableProps<TData> {
   insert?: boolean;
 }
 
-const formatDisplayValue = (key: string, value: unknown) => {
+const formatDisplayValue = (value: unknown, locale: string) => {
   if (value === null || value === undefined || value === '') return '—';
 
   if (value instanceof Date) {
-    return value.toLocaleDateString('pt-BR');
+    return value.toLocaleDateString(locale);
   }
 
   if (typeof value === 'string') {
     if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
       const [year, month, day] = value.split('-').map(Number);
-      return new Date(year, month - 1, day).toLocaleDateString('pt-BR');
+      return new Date(year, month - 1, day).toLocaleDateString(locale);
     }
 
     const parsedDate = new Date(value);
     if (!Number.isNaN(parsedDate.getTime())) {
-      return parsedDate.toLocaleDateString('pt-BR');
+      return parsedDate.toLocaleDateString(locale);
     }
   }
 
@@ -74,7 +93,7 @@ export const DataTable = <TData extends { id: string }>({
   linkableFields = [],
   linkBasePath = '',
   filterableField = 'nome' as keyof TData,
-  filterPlaceholder = 'Filtrar...',
+  filterPlaceholder,
   ativos = false,
   param,
   insert = true,
@@ -83,6 +102,10 @@ export const DataTable = <TData extends { id: string }>({
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [insertButtonClicked, setInsertButtonClicked] = useState(false);
   const pathname = usePathname();
+  const t = useTranslations('table');
+  const tCommon = useTranslations('common');
+  const tColumns = useTranslations('columns');
+  const locale = useLocale();
 
   const containsList = pathname.includes('list');
 
@@ -97,12 +120,9 @@ export const DataTable = <TData extends { id: string }>({
       .map((key) => {
         const columnKey = String(key);
 
-        const displayName =
-          columnKey === 'data'
-            ? 'Data'
-            : columnKey === 'created_at'
-              ? 'Criado em'
-              : columnKey;
+        const displayName = isColumnKey(columnKey)
+          ? tColumns(columnKey)
+          : columnKey;
 
         const column: ColumnDef<TData> = {
           accessorKey: columnKey,
@@ -128,7 +148,7 @@ export const DataTable = <TData extends { id: string }>({
             const value = row.getValue(columnKey);
             const displayedValue =
               columnKey === 'created_at' || columnKey === 'data'
-                ? formatDisplayValue(columnKey, value)
+                ? formatDisplayValue(value, intlLocales[locale])
                 : value;
 
             if (linkableFields.includes(key) && linkBasePath) {
@@ -149,7 +169,15 @@ export const DataTable = <TData extends { id: string }>({
 
         return column;
       });
-  }, [data, sortableFields, linkableFields, linkBasePath, param]);
+  }, [
+    data,
+    sortableFields,
+    linkableFields,
+    linkBasePath,
+    param,
+    tColumns,
+    locale,
+  ]);
 
   // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
@@ -176,7 +204,7 @@ export const DataTable = <TData extends { id: string }>({
               type="button"
               variant="outline"
               className="h-10 w-auto cursor-pointer border-2 text-blue-950 transition-shadow duration-300 hover:bg-gray-50"
-              title="voltar"
+              title={t('back')}
             >
               <ArrowBigLeft />
             </Button>
@@ -187,7 +215,7 @@ export const DataTable = <TData extends { id: string }>({
             type="button"
             variant="outline"
             className="h-10 w-auto cursor-pointer border-2 text-blue-950 transition-shadow duration-300 hover:bg-gray-50"
-            title="ir para a home"
+            title={t('goHome')}
           >
             <Home />
           </Button>
@@ -200,7 +228,7 @@ export const DataTable = <TData extends { id: string }>({
               className="h-10 w-auto cursor-pointer border-2 text-blue-950 transition-shadow duration-300 hover:bg-gray-50"
               disabled={insertButtonClicked}
               onClick={() => setInsertButtonClicked(true)}
-              title="inserir novo registro"
+              title={t('insert')}
             >
               <Plus />
             </Button>
@@ -214,7 +242,7 @@ export const DataTable = <TData extends { id: string }>({
           <div className="flex items-center justify-between gap-4 py-4">
             <Input
               id="filter-input"
-              placeholder={filterPlaceholder}
+              placeholder={filterPlaceholder ?? tCommon('filter')}
               value={
                 (table
                   .getColumn(String(filterableField))
@@ -233,7 +261,7 @@ export const DataTable = <TData extends { id: string }>({
                 className="cursor-pointer bg-blue-500 text-white dark:bg-blue-600"
               >
                 <BadgeCheckIcon />
-                Ativos
+                {t('active')}
               </Button>
             )}
           </div>
@@ -277,7 +305,7 @@ export const DataTable = <TData extends { id: string }>({
                       colSpan={columns.length}
                       className="h-24 text-center"
                     >
-                      Não há registros...
+                      {tCommon('noRecords')}
                     </TableCell>
                   </TableRow>
                 )}
@@ -286,7 +314,7 @@ export const DataTable = <TData extends { id: string }>({
           </div>
           <div className="flex items-center justify-end space-x-2 py-4">
             <div className="text-muted-foreground flex flex-1 gap-1 text-sm">
-              <span>Exibindo</span>
+              <span>{t('showing')}</span>
               <span>{table.getState().pagination.pageIndex * 10 + 1}</span>
               <span> - </span>
               <span>
@@ -295,7 +323,7 @@ export const DataTable = <TData extends { id: string }>({
                   ? table.getRowCount()
                   : (table.getState().pagination.pageIndex + 1) * 10}
               </span>
-              <span>de</span>
+              <span>{t('of')}</span>
               <span>{table.getRowCount()}</span>
             </div>
             <div className="flex items-center space-x-2">

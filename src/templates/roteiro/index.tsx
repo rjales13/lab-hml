@@ -5,6 +5,8 @@ import { Motorbike } from 'lucide-react';
 import { Suspense } from 'react';
 import { RoteiroFiltersToolbar, type tRoteiroFilter } from './filters-toolbar';
 import { getRoteiros } from './actions';
+import { getTranslations } from 'next-intl/server';
+import { useTranslations } from 'next-intl';
 
 interface iRoteiroListTemplateProps {
   filter?: tRoteiroFilter;
@@ -19,11 +21,12 @@ export const RoteiroListTemplate = ({
   filter = 'nao',
   createdAtFilter,
 }: iRoteiroListTemplateProps) => {
+  const t = useTranslations('entities.roteiro');
   return (
     <>
       <AboutSection
-        title="Listagem de Roteiros"
-        subtitle="Veja todos os roteiros cadastrados"
+        title={t('listTitle')}
+        subtitle={t('listSubtitle')}
         icon={Motorbike}
       />
       <div className="m-auto lg:w-4xl">
@@ -50,6 +53,7 @@ export async function RoteiroDataTable({
     year: number;
   };
 }) {
+  const t = await getTranslations('entities.roteiro');
   const result = await getRoteiros(filter, createdAtFilter);
 
   return (
@@ -59,7 +63,7 @@ export async function RoteiroDataTable({
       linkableFields={['data', 'entregue']}
       linkBasePath="roteiro"
       filterableField="data"
-      filterPlaceholder="Filtrar datas..."
+      filterPlaceholder={t('filter')}
     />
   );
 }

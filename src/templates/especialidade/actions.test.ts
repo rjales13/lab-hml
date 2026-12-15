@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 import { saveEspecialidade } from './actions';
 import type { tEspecialidadeFormData } from './form/form-schema';
+import { testIntl } from '@/test/intl';
 
 vi.mock('@/lib/prisma', () => ({
   prisma: {
@@ -76,4 +77,22 @@ describe('saveEspecialidade', () => {
     expect(revalidatePath).not.toHaveBeenCalled();
     expect(consoleError).toHaveBeenCalledOnce();
   });
+
+  it.each([
+    ['en', 'Error creating especialidade'],
+    ['de', 'Fehler beim Erstellen especialidade'],
+  ] as const)(
+    'returns the persistence error in the active language (%s)',
+    async (locale, message) => {
+      testIntl.locale = locale;
+      vi.mocked(prisma.especialidade.create).mockRejectedValue(
+        new Error('Database unavailable')
+      );
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      const result = await saveEspecialidade(formData);
+
+      expect(result).toEqual({ error: message });
+    }
+  );
 });

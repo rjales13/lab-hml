@@ -1,7 +1,6 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { useGetCep } from './index';
-import { ERROR_MESSAGES } from '@/lib/messages/errors';
 import { toast } from 'sonner';
 
 vi.mock('sonner', () => ({
@@ -84,7 +83,7 @@ describe('useGetCep', () => {
       await result.current.fetchCep('99999999');
     });
 
-    expect(vi.mocked(toast.error)).toHaveBeenCalledWith(ERROR_MESSAGES.cepNotFound);
+    expect(vi.mocked(toast.error)).toHaveBeenCalledWith('CEP não encontrado.');
   });
 
   it('shows error toast when API request fails', async () => {
@@ -98,7 +97,7 @@ describe('useGetCep', () => {
       await result.current.fetchCep('01310100');
     });
 
-    expect(vi.mocked(toast.error)).toHaveBeenCalledWith(ERROR_MESSAGES.errorCEPToFetch);
+    expect(vi.mocked(toast.error)).toHaveBeenCalledWith('Erro ao buscar CEP.');
   });
 
   it('shows generic error toast when network fails', async () => {
@@ -122,7 +121,7 @@ describe('useGetCep', () => {
       await result.current.fetchCep('01310100');
     });
 
-    expect(vi.mocked(toast.error)).toHaveBeenCalledWith(ERROR_MESSAGES.genericError);
+    expect(vi.mocked(toast.error)).toHaveBeenCalledWith('Aconteceu um erro. Por favor tente novamente mais tarde.');
   });
 
   it('sets loading state to true during fetch', async () => {

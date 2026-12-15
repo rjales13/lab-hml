@@ -351,8 +351,8 @@ export const PdfFechamento = ({
       <Page size="A4" style={styles.page}>
         <View style={styles.header}>
           <View style={styles.brandRow}>
-            <PdfImage src="/lm.png" style={styles.logo} />
-            <Text style={styles.brandText}>Laboratório Marcelo</Text>
+            <PdfImage src="/logo.png" style={styles.logo} />
+            <Text style={styles.brandText}>Laboratório</Text>
           </View>
           <Text style={styles.headerSubtitle}>{tituloFechamento}</Text>
           <Text style={styles.headerTitle}>{nome}</Text>

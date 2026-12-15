@@ -1,10 +1,10 @@
-import { ERROR_MESSAGES } from '@/lib/messages/errors';
+import { ERROR_KEYS } from '@/lib/messages/errors';
 import { z } from 'zod';
 
 export const roteiroFormSchema = z.object({
   id: z.string().optional(),
   data: z.string().min(1, {
-    message: ERROR_MESSAGES.required,
+    message: ERROR_KEYS.required,
   }),
   entregue: z.boolean().optional(),
   observacao: z.string().optional(),

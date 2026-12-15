@@ -2,6 +2,7 @@ import { iFechamentoEntradaProps } from '@/models/fechamento';
 import { FechamentoEntradaDataSection } from './data';
 import { Separator } from '@/components/ui/separator';
 import { Hospital, Stethoscope } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import { currencyFormatter } from '@/lib/utils/currencyFormatter';
 
@@ -13,12 +14,13 @@ export const FechamentoEntradaDashboard = ({
   desconto,
   observacao,
 }: iFechamentoEntradaProps) => {
+  const t = useTranslations('fechamentoDashboard');
   let grouped: Record<string, typeof itens> = {};
 
   if (type === 'dentista') {
     // Group by consultorio
     grouped = itens.reduce((acc: Record<string, typeof itens>, item) => {
-      const key = item.consultorio || 'Consultório não encontrado';
+      const key = item.consultorio || t('clinicNotFound');
       if (!acc[key]) {
         acc[key] = [];
       }
@@ -28,7 +30,7 @@ export const FechamentoEntradaDashboard = ({
   } else {
     // Group by dentista
     grouped = itens.reduce((acc: Record<string, typeof itens>, item) => {
-      const key = item.dentista || 'Dentista não encontrado';
+      const key = item.dentista || t('dentistNotFound');
       if (!acc[key]) {
         acc[key] = [];
       }
@@ -54,7 +56,7 @@ export const FechamentoEntradaDashboard = ({
       </div>
       <div className="flex items-baseline justify-between border-t border-gray-100 pt-3">
         <span className="text-xs font-bold tracking-wide text-gray-600 uppercase">
-          Total geral
+          {t('total')}
         </span>
         <span
           className={cn(
@@ -69,7 +71,7 @@ export const FechamentoEntradaDashboard = ({
       {!!desconto && (
         <div className="flex items-baseline justify-between border-t border-gray-100 pt-3">
           <span className="text-xs font-bold tracking-wide text-gray-600 uppercase">
-            Total com desconto(s)
+            {t('totalWithDiscount')}
           </span>
           <span className="text-xl font-semibold text-gray-800">
             {currencyFormatter.format(sumEntradas - desconto / 100)}
@@ -79,7 +81,7 @@ export const FechamentoEntradaDashboard = ({
       {!!observacao && (
         <div className="flex flex-col gap-2 border-t border-gray-100 pt-10">
           <span className="text-md font-bold tracking-wide text-gray-600 uppercase">
-            Observação
+            {t('observation')}
           </span>
           <span className="text-sm text-gray-800">{observacao}</span>
         </div>

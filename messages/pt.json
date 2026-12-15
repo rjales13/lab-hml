@@ -1,0 +1,437 @@
+{
+  "errors": {
+    "required": "Campo obrigatório.",
+    "invalid": "Campo inválido.",
+    "invalidEmail": "Email inválido.",
+    "invalidCPF": "CPF inválido.",
+    "invalidCEP": "CEP inválido.",
+    "errorCEPToFetch": "Erro ao buscar CEP.",
+    "cepNotFound": "CEP não encontrado.",
+    "notFound": "Registro não encontrado.",
+    "notSaved": "O registro precisa ser salvo primeiro",
+    "dateNotFound": "Data não encontrada.",
+    "genericError": "Aconteceu um erro. Por favor tente novamente mais tarde.",
+    "errorCreating": "Erro ao criar",
+    "errorGetting": "Erro ao listar",
+    "errorDeleting": "Erro ao deletar",
+    "errorUpdating": "Erro ao atualizar",
+    "errorPrinting": "Erro ao imprimir",
+    "errorGeneric": "Erro no processo",
+    "errorDownloading": "Erro ao baixar",
+    "uppercase": "A senha deve conter pelo menos uma letra maiúscula.",
+    "lowercase": "A senha deve conter pelo menos uma letra minúscula.",
+    "number": "A senha deve conter pelo menos um número.",
+    "specialCharacter": "A senha deve conter pelo menos um caractere especial (ex: !@#$%^&*).",
+    "minPasswordLength": "A senha deve conter no mínimo 8 caracteres.",
+    "invalidLogin": "E-mail ou senha inválidos. Tente novamente.",
+    "passwordsDontMatch": "As senhas não coincidem.",
+    "dashboardMetrics": "Erro ao carregar métricas do dashboard"
+  },
+  "success": {
+    "adicionado": "Registro adicionado com sucesso!",
+    "editado": "Registro editado com sucesso!",
+    "deletado": "Registro removido com sucesso!",
+    "fechamento": "Fechamento realizado com sucesso!",
+    "unfechamento": "Fechamento revertido com sucesso!"
+  },
+  "info": {
+    "disabledSaveOrDelete": "Volte a aba de Dados para Salvar ou Deletar!",
+    "saveReminder": "Não esqueça de salvar o formulário após fazer alterações nos registros."
+  },
+  "nav": {
+    "home": {
+      "title": "Home",
+      "description": "Página inicial"
+    },
+    "consultorio": {
+      "title": "Consultórios",
+      "description": "Cadastro Consultórios"
+    },
+    "dentista": {
+      "title": "Dentistas",
+      "description": "Cadastro Dentistas"
+    },
+    "especialidade": {
+      "title": "Especialidades",
+      "description": "Cadastro Especialidades"
+    },
+    "secretaria": {
+      "title": "Secretárias",
+      "description": "Cadastro Secretárias"
+    },
+    "funcao": {
+      "title": "Funções",
+      "description": "Cadastro Funções"
+    },
+    "funcionario": {
+      "title": "Funcionários",
+      "description": "Cadastro Funcionários"
+    },
+    "servico": {
+      "title": "Serviços",
+      "description": "Cadastro Serviços"
+    },
+    "entrada": {
+      "title": "Entradas",
+      "description": "Lançamento de Entradas"
+    },
+    "roteiro": {
+      "title": "Roteiros",
+      "description": "Planejamento de Roteiros"
+    },
+    "fechamento": {
+      "title": "Fechamento",
+      "description": "Fechamento Mensal"
+    }
+  },
+  "header": {
+    "greeting": "Olá {name}",
+    "logout": "Sair",
+    "language": "Idioma"
+  },
+  "sidebar": {
+    "title": "Menu",
+    "description": "Escolha uma das opções abaixo para navegar"
+  },
+  "login": {
+    "restrictedArea": "Área restrita do laboratório",
+    "welcomeBack": "Bem-vindo de volta",
+    "welcomeBackDescription": "Informe suas credenciais para acessar o sistema.",
+    "createAccountTitle": "Crie sua conta",
+    "createAccountDescription": "Informe seus dados para criar uma nova conta.",
+    "nameLabel": "Nome",
+    "namePlaceholder": "Digite seu nome completo",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "ex: csp@gmail.com",
+    "passwordLabel": "Senha",
+    "passwordPlaceholder": "Digite sua senha",
+    "confirmPasswordLabel": "Confirmar senha",
+    "confirmPasswordPlaceholder": "Repita sua senha",
+    "hidePassword": "Ocultar senha",
+    "showPassword": "Mostrar senha",
+    "createNewAccount": "Criar nova conta",
+    "haveAccount": "Já tem uma conta?",
+    "forgotPassword": "Esqueceu a senha?",
+    "submit": "Acessar conta",
+    "submitting": "Entrando...",
+    "createAccount": "Criar conta",
+    "creatingAccount": "Criando conta...",
+    "loginSuccess": "Login realizado com sucesso!",
+    "accountCreated": "Conta criada com sucesso! Entre em contato com o administrador para ativar.",
+    "logoAlt": "Logo"
+  },
+  "common": {
+    "brand": "Laboratório",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "areYouSure": "Tem certeza que deseja continuar?",
+    "cannotUndo": "Esta ação não poderá ser desfeita!",
+    "noRecords": "Não há registros...",
+    "noRecordsShort": "Não há registros!",
+    "save": "Salvar",
+    "close": "Fechar",
+    "filter": "Filtrar...",
+    "clickToSearch": "Clique aqui para buscar",
+    "select": "Selecione",
+    "noRecordsCombo": "Não há registos",
+    "user": "Usuário",
+    "notFound": "Não encontrado",
+    "yes": "sim",
+    "no": "não"
+  },
+  "navigation": {
+    "home": "home",
+    "voltar": "voltar",
+    "salvar": "salvar",
+    "deletar": "deletar",
+    "print": "imprimir",
+    "refresh": "atualizar"
+  },
+  "breadcrumb": {
+    "main": "Principal",
+    "list": "Listagem",
+    "form": "Cadastro"
+  },
+  "table": {
+    "back": "voltar",
+    "goHome": "ir para a home",
+    "insert": "inserir novo registro",
+    "showing": "Exibindo",
+    "of": "de",
+    "active": "Ativos"
+  },
+  "columns": {
+    "nome": "Nome",
+    "data": "Data",
+    "created_at": "Criado em",
+    "entregue": "Entregue",
+    "consultorio": "Consultório",
+    "dentista": "Dentista",
+    "paciente": "Paciente",
+    "cobrança": "Cobrança"
+  },
+  "list": {
+    "insert": "inserir novo registro",
+    "edit": "Editar",
+    "delete": "Excluir"
+  },
+  "sheet": {
+    "add": "Adicionar {field}",
+    "enter": "Informe o {field} no campo abaixo"
+  },
+  "filters": {
+    "pending": "Pendentes",
+    "pendingTitle": "pendentes",
+    "all": "Todas",
+    "allTitle": "todas",
+    "updating": "Atualizando filtros...",
+    "month": "Mês",
+    "year": "Ano",
+    "byDate": "Filtro por data",
+    "yes": "Sim",
+    "yesTitle": "sim",
+    "no": "Não",
+    "noTitle": "nao"
+  },
+  "fechamentoCard": {
+    "open": "Aberto",
+    "closed": "Fechado",
+    "view": "Visualizar",
+    "downloading": "Baixando PDF...",
+    "download": "Baixar PDF",
+    "starting": "Iniciando Fechamento...",
+    "start": "Iniciar Fechamento",
+    "reverting": "Revertendo Fechamento...",
+    "revert": "Reverter Fechamento"
+  },
+  "entities": {
+    "especialidade": {
+      "listTitle": "Listagem de Especialidades",
+      "listSubtitle": "Veja todas as especialidades cadastradas",
+      "formTitle": "Especialidade",
+      "formSubtitle": "Cadastre as informações da especialidade",
+      "filter": "Filtrar nomes..."
+    },
+    "funcao": {
+      "listTitle": "Listagem de Funções",
+      "listSubtitle": "Veja todas as funções cadastradas",
+      "formTitle": "Função",
+      "formSubtitle": "Cadastre as informações da função",
+      "filter": "Filtrar nomes..."
+    },
+    "secretaria": {
+      "listTitle": "Listagem de Secretárias",
+      "listSubtitle": "Veja todas as secretárias cadastradas",
+      "formTitle": "Secretárias",
+      "formSubtitle": "Cadastre as informações da secretária",
+      "filter": "Filtrar nomes..."
+    },
+    "dentista": {
+      "listTitle": "Listagem de Dentistas",
+      "listSubtitle": "Veja todos os dentistas cadastrados",
+      "formTitle": "Dentistas",
+      "formSubtitle": "Cadastre as informações do dentista",
+      "filter": "Filtrar nomes..."
+    },
+    "servico": {
+      "listTitle": "Listagem de Serviços",
+      "listSubtitle": "Veja todos os serviços cadastrados",
+      "formTitle": "Serviços",
+      "formSubtitle": "Cadastre as informações do serviço",
+      "filter": "Filtrar nomes..."
+    },
+    "funcionario": {
+      "listTitle": "Listagem de Funcionários",
+      "listSubtitle": "Veja todos os funcionários cadastrados",
+      "formTitle": "Funcionário",
+      "formSubtitle": "Cadastre as informações do funcionário",
+      "filter": "Filtrar nomes..."
+    },
+    "consultorio": {
+      "listTitle": "Listagem de Consultórios",
+      "listSubtitle": "Veja todos os consultórios cadastrados",
+      "formTitle": "Consultórios",
+      "formSubtitle": "Cadastre as informações do consultório",
+      "filter": "Filtrar nomes..."
+    },
+    "roteiro": {
+      "listTitle": "Listagem de Roteiros",
+      "listSubtitle": "Veja todos os roteiros cadastrados",
+      "formTitle": "Roteiros",
+      "formSubtitle": "Cadastre as informações do roteiro",
+      "filter": "Filtrar datas..."
+    },
+    "entrada": {
+      "listTitle": "Listagem de Entradas",
+      "listSubtitle": "Veja todas as entradas cadastradas",
+      "formTitle": "Entradas",
+      "formSubtitle": "Cadastre as informações da entrada",
+      "filter": "Filtrar pacientes..."
+    },
+    "fechamento": {
+      "listTitle": "Listagem de Fechamento",
+      "listSubtitle": "Veja todos os fechamentos cadastrados",
+      "formTitle": "Fechamento",
+      "formSubtitle": "Informações do fechamento selecionado",
+      "filter": "Filtrar datas...",
+      "panelTitle": "Painel de Fechamento",
+      "panelSubtitle": "Veja todos os fechamentos cadastrados"
+    }
+  },
+  "fields": {
+    "name": "Nome",
+    "email": "E-mail",
+    "cro": "CRO",
+    "cep": "Cep",
+    "address": "Endereço",
+    "number": "Número",
+    "state": "Estado",
+    "city": "Cidade",
+    "district": "Bairro",
+    "complement": "Complemento",
+    "observation": "Observação",
+    "billing": "Cobrança",
+    "billingClinic": "Consultório",
+    "billingDentist": "Dentista",
+    "rg": "RG",
+    "cpf": "CPF",
+    "birthDate": "Data de Nascimento",
+    "admissionDate": "Data de Admissão",
+    "terminationDate": "Data de Rescisão",
+    "date": "Data",
+    "example": "ex: {value}",
+    "fillCep": "preencha o cep para buscar",
+    "fillCepAddress": "preencha o cep para buscar o endereço",
+    "examples": {
+      "clinicHours": "Consultorio aberto das 8h às 18h",
+      "landmark": "Próximo à padaria",
+      "employeeNote": "Funcionário responsável pelo setor de atendimento",
+      "deliveryHours": "Entregar das 8h às 18h",
+      "intakeNote": "Observações sobre a entrada",
+      "discountNote": "Desconto de 10% para pagamento à vista",
+      "service": "Protese Dentária",
+      "specialty": "Cirurgia Geral",
+      "role": "Protético",
+      "clinic": "Consultorio São Paulo",
+      "patient": "João da Silva"
+    },
+    "clinic": "Consultório",
+    "dentist": "Dentista",
+    "patient": "Paciente",
+    "searchClinic": "Procure o consultório",
+    "searchDentist": "Procure o dentista"
+  },
+  "fieldLabels": {
+    "phone": "telefone",
+    "dentist": "dentista",
+    "specialty": "especialidade",
+    "secretary": "secretaria",
+    "role": "função",
+    "valueNoInvoice": "valor sem nota",
+    "valueInvoice": "valor com nota",
+    "valueUnicid": "valor unicid",
+    "valuePinheros": "valor pinheros",
+    "discount": "desconto"
+  },
+  "tabs": {
+    "dados": "Dados",
+    "telefones": "Telefones",
+    "especialidades": "Especialidades",
+    "funcoes": "Funções",
+    "entradas": "Entradas",
+    "dentistas": "Dentistas",
+    "secretarias": "Secretárias",
+    "entrega": "Dados de Entrega",
+    "servicos": "Serviços",
+    "valor_sem_nota": "Valores Sem Nota",
+    "valor_com_nota": "Valores Com Nota",
+    "valor_unicid": "Valores Unicid",
+    "valor_pinheros": "Valores Pinheros",
+    "descontos": "Descontos",
+    "observacao": "Observação"
+  },
+  "fechamentoDashboard": {
+    "total": "Total geral",
+    "totalWithDiscount": "Total com desconto(s)",
+    "observation": "Observação",
+    "clinicNotFound": "Consultório não encontrado",
+    "dentistNotFound": "Dentista não encontrado",
+    "date": "Data",
+    "service": "Serviço",
+    "quantity": "Quantidade",
+    "value": "Valor",
+    "repetition": "Repetição",
+    "discount": "Desconto",
+    "subtotal": "Subtotal"
+  },
+  "roteiroEntradas": {
+    "confirmDelivery": "Clique para confirmar entrega",
+    "removeDelivery": "Clique para remover entrega",
+    "print": "imprimir",
+    "availableServices": "Serviços Disponíveis",
+    "itemCount": "{count, plural, one {# item} other {# itens}}",
+    "noServices": "Nenhum serviço cadastrado"
+  },
+  "entradaServicos": {
+    "uncheckAll": "desselecionar todos",
+    "checkAll": "selecionar todos",
+    "print": "imprimir",
+    "updateValues": "atualizar valores",
+    "insert": "inserir novo registro",
+    "delivered": "Entregue",
+    "removeExit": "Remover Saída",
+    "applyExit": "Aplicar Saída",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "sheetTitle": "Adicionar Serviços",
+    "sheetDescription": "Informe os dados no campo abaixo",
+    "service": "Serviço",
+    "quantity": "Quantidade",
+    "repetition": "Repetição %",
+    "value": "Valor",
+    "discount": "Desconto",
+    "employee": "Funcionário",
+    "forecastDate": "Data Previsão",
+    "valuePlaceholder": "Selecione um serviço para carregar o valor",
+    "quantityBadge": "Quantidade: {value}",
+    "repetitionBadge": "Repetição: {value}%",
+    "valueBadge": "Valor: {value}",
+    "discountBadge": "Desconto: {value}",
+    "forecastBadge": "Previsão: {value}"
+  },
+  "entradaForm": {
+    "valuesTitle": "Valores dos serviços",
+    "valuesDescription": "Escolha os valores a serem usados para os serviços desta entrada.",
+    "noInvoice": "Sem nota",
+    "withInvoice": "Com nota",
+    "unicid": "Unicid",
+    "pinheiros": "Pinheiros",
+    "selectToPrint": "Selecione o consultório, dentista e paciente para imprimir a(s) entrada(s).",
+    "selectDentist": "Selecione um dentista para atualizar os valores dos serviços."
+  },
+  "home": {
+    "title": "Dashboard",
+    "subtitle": "{period} • Última atualização: {updated}",
+    "currentOperation": "Operação atual",
+    "inProductionTitle": "Serviços em Produção",
+    "inProductionNote": "Este bloco fica separado dos cards filtrados porque mostra o que está aberto agora, em tempo real.",
+    "inProduction": "Em produção",
+    "late": "Atrasados",
+    "route": "Roteiro",
+    "openBilling": "Faturamento em aberto",
+    "readyToBill": "{count, plural, one {# serviço pronto para faturar} other {# serviços prontos para faturar}}",
+    "lastClosing": "Último Fechamento:",
+    "monthEntries": "Entradas do Mês",
+    "monthEntriesSubtitle": "Total de entradas no período selecionado",
+    "period": "Período",
+    "monthDeliveries": "Entregas do Mês",
+    "pendingExits": "{count, plural, one {# saída aguardando finalização} other {# saídas aguardando finalização}}",
+    "progress": "Progresso",
+    "completed": "{count, plural, one {# Concluída} other {# Concluídas}}",
+    "remaining": "{count, plural, one {# Restante} other {# Restantes}}",
+    "updating": "Atualizando dashboard..."
+  },
+  "notFoundPage": {
+    "message": "Página não encontrada"
+  }
+}

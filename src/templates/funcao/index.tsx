@@ -4,13 +4,15 @@ import { BriefcaseBusiness } from 'lucide-react';
 import { getAll } from '@/app/actions';
 import { Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { getTranslations } from 'next-intl/server';
 
 export const FuncaoListTemplate = async () => {
+  const t = await getTranslations('entities.funcao');
   return (
     <>
       <AboutSection
-        title="Listagem de Funções"
-        subtitle="Veja todas as funções cadastradas"
+        title={t('listTitle')}
+        subtitle={t('listSubtitle')}
         icon={BriefcaseBusiness}
       />
       <div className="m-auto lg:w-4xl">
@@ -23,6 +25,7 @@ export const FuncaoListTemplate = async () => {
 };
 
 export async function FuncaoDataTable() {
+  const t = await getTranslations('entities.funcao');
   const result = await getAll({
     modelKey: 'funcao',
     fields: ['nome'] as const,
@@ -35,7 +38,7 @@ export async function FuncaoDataTable() {
       linkableFields={['nome']}
       linkBasePath="funcao"
       filterableField="nome"
-      filterPlaceholder="Filtrar nomes..."
+      filterPlaceholder={t('filter')}
     />
   );
 }

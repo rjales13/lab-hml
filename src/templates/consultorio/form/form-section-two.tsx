@@ -1,17 +1,7 @@
 import { ControlledInput } from '@/components/controlled-input';
 import { ControlledSelect } from '@/components/controlled-select';
 import { UnControlledInput } from '@/components/uncontrolled-input';
-
-const itensCobranca = [
-  {
-    value: 'consultorio',
-    description: 'Consultório',
-  },
-  {
-    value: 'dentista',
-    description: 'Dentista',
-  },
-];
+import { useTranslations } from 'next-intl';
 
 interface iSectionTwoProps {
   endereco: string;
@@ -23,37 +13,45 @@ export const SectionTwo = ({
   endereco,
   loading,
   onCepChange,
-}: iSectionTwoProps) => (
-  <>
-    <ControlledSelect
-      name="cobranca"
-      label="Cobrança"
-      className="h-12! w-full cursor-pointer px-5"
-      items={itensCobranca}
-    />
+}: iSectionTwoProps) => {
+  const t = useTranslations('fields');
+  const itensCobranca = [
+    { value: 'consultorio', description: t('billingClinic') },
+    { value: 'dentista', description: t('billingDentist') },
+  ];
 
-    <ControlledInput
-      name="cep"
-      label="Cep"
-      placeholder="ex: 09078-580"
-      className="h-12 px-5"
-      mask="#####-###"
-      onChange={() => onCepChange('cep')}
-    />
-    <UnControlledInput
-      name="endereco"
-      label="Endereço"
-      placeholder="preencha o cep para buscar o endereço"
-      className="h-12 px-5"
-      value={endereco}
-      disabled={true}
-      loading={loading}
-    />
-    <ControlledInput
-      name="numero"
-      label="Número"
-      placeholder="ex: 203"
-      className="h-12 px-5"
-    />
-  </>
-);
+  return (
+    <>
+      <ControlledSelect
+        name="cobranca"
+        label={t('billing')}
+        className="h-12! w-full cursor-pointer px-5"
+        items={itensCobranca}
+      />
+
+      <ControlledInput
+        name="cep"
+        label={t('cep')}
+        placeholder={t('example', { value: '09078-580' })}
+        className="h-12 px-5"
+        mask="#####-###"
+        onChange={() => onCepChange('cep')}
+      />
+      <UnControlledInput
+        name="endereco"
+        label={t('address')}
+        placeholder={t('fillCepAddress')}
+        className="h-12 px-5"
+        value={endereco}
+        disabled={true}
+        loading={loading}
+      />
+      <ControlledInput
+        name="numero"
+        label={t('number')}
+        placeholder={t('example', { value: '203' })}
+        className="h-12 px-5"
+      />
+    </>
+  );
+};

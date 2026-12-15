@@ -26,11 +26,13 @@ import { pdf } from '@react-pdf/renderer';
 import { iPdfRoteiroItems, iPdfRoteiroProps } from '@/models/pdf-roteiro';
 import { format, parseISO } from 'date-fns';
 import { toast } from 'sonner';
-import { ERROR_MESSAGES } from '@/lib/messages/errors';
 import { BreadCrumb } from '@/components/breadcrumb';
 import { iRoteiroEntradas } from '@/models/roteiro-entradas';
+import { useTranslations } from 'next-intl';
 
 export const Form = (data: Partial<tRoteiroFormData>) => {
+  const tErrors = useTranslations('errors');
+  const tTabs = useTranslations('tabs');
   const [activeTab, setActiveTab] = useState('dados');
   const [newEntradas, setNewEntradas] = useState<iRoteiroEntradas[]>([]);
   const [entregue, setEntregue] = useState<boolean>(data.entregue || false);
@@ -126,7 +128,7 @@ export const Form = (data: Partial<tRoteiroFormData>) => {
 
     const { data } = await refetchEntradasServicos();
     if (!data || 'error' in data) {
-      toast.error(ERROR_MESSAGES.errorPrintingPT);
+      toast.error(tErrors('errorPrinting'));
       return;
     }
 
@@ -142,7 +144,13 @@ export const Form = (data: Partial<tRoteiroFormData>) => {
     window.open(pdfUrl, '_blank');
 
     setTimeout(() => URL.revokeObjectURL(pdfUrl), 10000);
-  }, [newEntradas, refetchEntradasServicos, dataWatch, observacaoWatch]);
+  }, [
+    newEntradas,
+    refetchEntradasServicos,
+    dataWatch,
+    observacaoWatch,
+    tErrors,
+  ]);
 
   return (
     <FormProvider {...methods}>
@@ -169,7 +177,7 @@ export const Form = (data: Partial<tRoteiroFormData>) => {
                   className="text-md cursor-pointer rounded-md border border-gray-200 bg-white p-2 hover:shadow-xl hover:backdrop-blur-md data-[state=active]:bg-gray-100 data-[state=active]:shadow-xl data-[state=active]:backdrop-blur-md lg:p-4"
                 >
                   <Icon className="text-blue-400" />
-                  <span className="hidden lg:block">{tab.description}</span>
+                  <span className="hidden lg:block">{tTabs(tab.value)}</span>
                 </TabsTrigger>
               );
             })}

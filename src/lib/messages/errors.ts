@@ -1,34 +1,25 @@
-export const ERROR_MESSAGES = {
-  required: 'Campo obrigatório.',
-  invalid: 'Campo inválido.',
-  invalidEmail: 'Email inválido.',
-  invalidCPF: 'CPF inválido.',
-  invalidCEP: 'CEP inválido.',
-  errorCEPToFetch: 'Erro ao buscar CEP.',
-  cepNotFound: 'CEP não encontrado.',
-  notFound: 'Registro não encontrado.',
-  notSaved: 'O registro precisa ser salvo primeiro',
-  dateNotFound: 'Data não encontrada.',
-  genericError: 'Aconteceu um erro. Por favor tente novamente mais tarde.',
-  errorCreatingEN: 'Error creating',
-  errorCreatingPT: 'Erro ao criar',
-  errorGettingEN: 'Error getting',
-  errorGettingPT: 'Erro ao listar',
-  errorDeletingEN: 'Error deleting',
-  errorDeletingPT: 'Erro ao deletar',
-  errorUpdatingEN: 'Error updating',
-  errorUpdatingPT: 'Erro ao atualizar',
-  errorPrintingPT: 'Erro ao imprimir',
-  errorGenericEN: 'Error to proceed',
-  errorGenericPT: 'Erro no processo',
-  errorDownloadingPT: 'Erro ao baixar',
-  errorDownloadingEN: 'Error downloading',
-  uppercase: 'A senha deve conter pelo menos uma letra maiúscula.',
-  lowercase: 'A senha deve conter pelo menos uma letra minúscula.',
-  number: 'A senha deve conter pelo menos um número.',
-  specialCharacter:
-    'A senha deve conter pelo menos um caractere especial (ex: !@#$%^&*).',
-  minPasswordLength: 'A senha deve conter no mínimo 8 caracteres.',
-  invalidLogin: 'E-mail ou senha inválidos. Tente novamente.',
-  passwordsDontMatch: 'As senhas não coincidem.',
-};
+import type pt from '../../../messages/pt.json';
+
+export type ErrorKey = keyof typeof pt.errors;
+
+/**
+ * Translation keys of the `errors` namespace. Schemas emit these keys as
+ * validation messages and form controls translate them at render time.
+ */
+export const ERROR_KEYS = {
+  required: 'required',
+  invalid: 'invalid',
+  invalidEmail: 'invalidEmail',
+  invalidCPF: 'invalidCPF',
+  invalidCEP: 'invalidCEP',
+  uppercase: 'uppercase',
+  lowercase: 'lowercase',
+  number: 'number',
+  specialCharacter: 'specialCharacter',
+  minPasswordLength: 'minPasswordLength',
+  passwordsDontMatch: 'passwordsDontMatch',
+} as const satisfies Partial<{ [K in ErrorKey]: K }>;
+
+export function isErrorKey(message: string): message is ErrorKey {
+  return Object.hasOwn(ERROR_KEYS, message);
+}

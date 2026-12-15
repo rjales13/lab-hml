@@ -1,7 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { FormProvider, useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
 import { ControlledInput } from './controlled-input';
+import { ERROR_KEYS } from '@/lib/messages/errors';
+import { testIntl } from '@/test/intl';
 
 function TestWrapper({
   children,
@@ -258,5 +262,51 @@ describe('ControlledInput', () => {
     fireEvent.change(input, { target: { value: 'unchanged' } });
 
     expect(input).toHaveValue('unchanged');
+  });
+});
+
+describe('ControlledInput validation messages', () => {
+  const schema = z.object({
+    nome: z.string().min(1, { message: ERROR_KEYS.required }),
+    apelido: z.string().min(1, { message: 'Mensagem livre' }),
+  });
+
+  function SchemaForm() {
+    const methods = useForm({
+      resolver: zodResolver(schema),
+      defaultValues: { nome: '', apelido: '' },
+    });
+
+    return (
+      <FormProvider {...methods}>
+        <form onSubmit={methods.handleSubmit(() => undefined)}>
+          <ControlledInput name="nome" label="Nome" />
+          <ControlledInput name="apelido" label="Apelido" />
+          <button type="submit">Enviar</button>
+        </form>
+      </FormProvider>
+    );
+  }
+
+  it.each([
+    ['pt', 'Campo obrigatório.'],
+    ['en', 'Required field.'],
+    ['de', 'Pflichtfeld.'],
+  ] as const)('translates a message key into %s', async (locale, message) => {
+    testIntl.locale = locale;
+    render(<SchemaForm />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar' }));
+
+    expect(await screen.findByText(message)).toBeInTheDocument();
+  });
+
+  it('shows messages that are not keys unchanged', async () => {
+    testIntl.locale = 'de';
+    render(<SchemaForm />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar' }));
+
+    expect(await screen.findByText('Mensagem livre')).toBeInTheDocument();
   });
 });

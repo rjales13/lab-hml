@@ -8,7 +8,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
-import { features } from '@/data/features';
+import { useFeatures } from '@/hooks/use-features';
+import { useTranslations } from 'next-intl';
 import { Menu } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from './ui/card';
 import Link from 'next/link';
@@ -18,6 +19,8 @@ interface AppSidebarProps {
 }
 
 export const AppSidebar = ({ isAdmin }: AppSidebarProps) => {
+  const features = useFeatures();
+  const t = useTranslations('sidebar');
   const visibleFeatures = features.filter(
     (item) => !item?.adminOnly || isAdmin
   );
@@ -35,17 +38,15 @@ export const AppSidebar = ({ isAdmin }: AppSidebarProps) => {
           className="data-[side=bottom]:max-h-[50vh] data-[side=top]:max-h-[50vh]"
         >
           <SheetHeader>
-            <SheetTitle>Menu</SheetTitle>
-            <SheetDescription>
-              Escolha uma das opções abaixo para navegar
-            </SheetDescription>
+            <SheetTitle>{t('title')}</SheetTitle>
+            <SheetDescription>{t('description')}</SheetDescription>
           </SheetHeader>
           <div className="no-scrollbar overflow-y-auto p-4">
             <div className="grid grid-cols-2 gap-6 p-2">
               {visibleFeatures.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <SheetClose asChild key={item.title}>
+                  <SheetClose asChild key={item.key}>
                     <Link href={item.link}>
                       <Card className="cursor-pointer border-b border-blue-800/30 bg-linear-to-r from-gray-50 to-gray-100 text-center text-xs shadow-lg backdrop-blur-md transition-shadow duration-300 hover:shadow-2xl hover:shadow-black/80">
                         <CardHeader>

@@ -1,4 +1,5 @@
 import { useController, useFormContext } from 'react-hook-form';
+import { useErrorMessage } from '@/hooks/use-error-message';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { applyMask } from '@/lib/utils/mask';
@@ -26,6 +27,7 @@ export const ControlledInput = ({
   disabled,
   onChange,
 }: iControlledInputProps) => {
+  const translateError = useErrorMessage();
   const { control } = useFormContext();
   const { field, fieldState } = useController({ name, control });
 
@@ -54,7 +56,9 @@ export const ControlledInput = ({
         onChange={handleChange}
       />
       {fieldState.error && (
-        <p className="text-sm text-red-500">{fieldState.error.message}</p>
+        <p className="text-sm text-red-500">
+          {translateError(fieldState.error.message)}
+        </p>
       )}
     </div>
   );

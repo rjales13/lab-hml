@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import { spawn, type ChildProcess } from 'node:child_process';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
-import { testUser } from './credentials';
+import { languageTestUser, testUser } from './credentials';
 
 async function main() {
   const mongo = await MongoMemoryReplSet.create({
@@ -53,13 +53,15 @@ async function main() {
 
     const { auth } = await import('../src/lib/auth');
     const { prisma } = await import('../src/lib/prisma');
-    await auth.api.signUpEmail({
-      body: { ...testUser, name: 'Playwright Test' },
-    });
-    await prisma.user.update({
-      where: { email: testUser.email },
-      data: { role: 'admin' },
-    });
+    for (const user of [testUser, languageTestUser]) {
+      await auth.api.signUpEmail({
+        body: { ...user, name: 'Playwright Test' },
+      });
+      await prisma.user.update({
+        where: { email: user.email },
+        data: { role: 'admin' },
+      });
+    }
     await prisma.$disconnect();
 
     server = spawn(

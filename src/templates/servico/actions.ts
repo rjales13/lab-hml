@@ -2,8 +2,8 @@
 
 import { prisma } from '@/lib/prisma';
 import { servicoFormSchema, tServicoFormData } from './form/form-schema';
-import { ERROR_MESSAGES } from '@/lib/messages/errors';
 import { revalidatePath } from 'next/cache';
+import { getTranslations } from 'next-intl/server';
 
 const PATH = 'servico';
 const dataPrisma = prisma.servico;
@@ -25,7 +25,8 @@ export async function saveServico(data: tServicoFormData) {
     }
     revalidatePath(`/${PATH}`);
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorCreatingEN} ${PATH}:`, error);
-    return { error: `${ERROR_MESSAGES.errorCreatingPT} ${PATH}` };
+    console.error(`Error creating ${PATH}:`, error);
+    const tErrors = await getTranslations('errors');
+    return { error: `${tErrors('errorCreating')} ${PATH}` };
   }
 }

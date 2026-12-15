@@ -15,9 +15,12 @@ import { Logo } from './logo';
 import { Button } from './ui/button';
 import { AppSidebar } from './app-sidebar';
 import { useAuth } from '@/contexts/user-contexts';
+import { useTranslations } from 'next-intl';
+import { LanguageSwitcher } from './language-switcher';
 
 export const Header = () => {
   const router = useRouter();
+  const t = useTranslations('header');
   const { user, isAdmin } = useAuth();
 
   const handleLogout = () => {
@@ -36,32 +39,35 @@ export const Header = () => {
         <div className="flex h-16 items-center justify-between">
           <AppSidebar isAdmin={isAdmin} />
           <Logo />
-          <NavigationMenu>
-            <NavigationMenuList className="flex-wrap">
-              <NavigationMenuItem>
-                <NavigationMenuTrigger className="flex cursor-pointer gap-2 bg-transparent">
-                  <User size={20} />
-                  Olá {user?.name}
-                </NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <ul className="grid w-33.75 gap-4">
-                    <li>
-                      <NavigationMenuLink asChild>
-                        <Button
-                          variant="ghost"
-                          className="cursor-pointer flex-row items-center gap-2"
-                          onClick={handleLogout}
-                        >
-                          <LogOut />
-                          Sair
-                        </Button>
-                      </NavigationMenuLink>
-                    </li>
-                  </ul>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
+          <div className="flex items-center gap-4">
+            <LanguageSwitcher />
+            <NavigationMenu>
+              <NavigationMenuList className="flex-wrap">
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger className="flex cursor-pointer gap-2 bg-transparent">
+                    <User size={20} />
+                    {t('greeting', { name: user?.name ?? '' })}
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-33.75 gap-4">
+                      <li>
+                        <NavigationMenuLink asChild>
+                          <Button
+                            variant="ghost"
+                            className="cursor-pointer flex-row items-center gap-2"
+                            onClick={handleLogout}
+                          >
+                            <LogOut />
+                            {t('logout')}
+                          </Button>
+                        </NavigationMenuLink>
+                      </li>
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+          </div>
         </div>
       </div>
     </header>

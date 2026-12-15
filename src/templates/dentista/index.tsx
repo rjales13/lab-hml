@@ -4,13 +4,16 @@ import { Stethoscope } from 'lucide-react';
 import { getAll } from '@/app/actions';
 import { Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { getTranslations } from 'next-intl/server';
+import { useTranslations } from 'next-intl';
 
 export const DentistaListTemplate = () => {
+  const t = useTranslations('entities.dentista');
   return (
     <>
       <AboutSection
-        title="Listagem de Dentistas"
-        subtitle="Veja todos os dentistas cadastrados"
+        title={t('listTitle')}
+        subtitle={t('listSubtitle')}
         icon={Stethoscope}
       />
       <div className="m-auto lg:w-4xl">
@@ -23,6 +26,7 @@ export const DentistaListTemplate = () => {
 };
 
 async function DentistaDataTable() {
+  const t = await getTranslations('entities.dentista');
   const result = await getAll({
     modelKey: 'dentista',
     fields: ['nome'] as const,
@@ -35,7 +39,7 @@ async function DentistaDataTable() {
       linkableFields={['nome']}
       linkBasePath="dentista"
       filterableField="nome"
-      filterPlaceholder="Filtrar nomes..."
+      filterPlaceholder={t('filter')}
     />
   );
 }

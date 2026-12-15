@@ -5,6 +5,8 @@ import { Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getEntradas } from './actions';
 import { FiltersToolbar } from '@/components/filters-toolbar';
+import { getTranslations } from 'next-intl/server';
+import { useTranslations } from 'next-intl';
 
 interface iEntradaListTemplateProps {
   filter?: 'pending' | 'all';
@@ -19,11 +21,12 @@ export const EntradaListTemplate = ({
   filter = 'pending',
   createdAtFilter,
 }: iEntradaListTemplateProps) => {
+  const t = useTranslations('entities.entrada');
   return (
     <>
       <AboutSection
-        title="Listagem de Entradas"
-        subtitle="Veja todas as entradas cadastradas"
+        title={t('listTitle')}
+        subtitle={t('listSubtitle')}
         icon={ListTodo}
       />
       <div className="m-auto lg:w-4xl">
@@ -47,6 +50,7 @@ export async function EntradaDataTable({
     year: number;
   };
 }) {
+  const t = await getTranslations('entities.entrada');
   const result = await getEntradas(filter, createdAtFilter);
 
   return (
@@ -57,7 +61,7 @@ export async function EntradaDataTable({
         linkableFields={['consultorio', 'dentista', 'paciente']}
         linkBasePath="entrada"
         filterableField="paciente"
-        filterPlaceholder="Filtrar pacientes..."
+        filterPlaceholder={t('filter')}
       />
     </>
   );

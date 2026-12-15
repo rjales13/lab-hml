@@ -23,7 +23,7 @@ import { useMutation } from '@/hooks/mutation';
 import { SUCCESS_MESSAGES } from '@/lib/messages/success';
 import { downloadFechamentoPdfs } from '@/lib/download-fechamento-pdfs';
 import { toast } from 'sonner';
-import { ERROR_MESSAGES } from '@/lib/messages/errors';
+import { useTranslations } from 'next-intl';
 import { iFechamentoCloseProps } from '@/models/fechamento';
 import { LoaderCircle } from 'lucide-react';
 
@@ -34,6 +34,9 @@ const getLastFiveYears: number[] = Array.from(
 );
 
 export const Panel = () => {
+  const tErrors = useTranslations('errors');
+  const tCard = useTranslations('fechamentoCard');
+  const tFilters = useTranslations('filters');
   const router = useRouter();
   const [getCurrentYear, setGetCurrentYear] = useState(currentYear);
   const [updateFechamento, setUpdateFechamento] = useState(false);
@@ -101,19 +104,19 @@ export const Panel = () => {
       const entradas = await downloadFechamento(id);
       await downloadFechamentoPdfs(entradas);
     } catch (error) {
-      toast.error(ERROR_MESSAGES.errorDownloadingPT);
-      console.error(ERROR_MESSAGES.errorDownloadingEN, error);
+      toast.error(tErrors('errorDownloading'));
+      console.error('Error downloading', error);
     } finally {
       setDownloadingId(null);
     }
   };
 
   const statusMessage = downloadingId
-    ? 'Baixando PDF...'
+    ? tCard('downloading')
     : processingType === 'close'
-      ? 'Iniciando Fechamento...'
+      ? tCard('starting')
       : processingType === 'unclose'
-        ? 'Revertendo Fechamento...'
+        ? tCard('reverting')
         : null;
 
   return (
@@ -124,7 +127,7 @@ export const Panel = () => {
           onValueChange={handleChange}
         >
           <SelectTrigger className="w-full cursor-pointer md:w-45">
-            <SelectValue placeholder="Ano" />
+            <SelectValue placeholder={tFilters('year')} />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>

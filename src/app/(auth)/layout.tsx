@@ -6,6 +6,7 @@ import { Footer } from '@/components/footer';
 import CoreProvider from '@/components/core-provider';
 import { userRoles, UserRoleValue } from '@/models/user-role';
 import { UserProvider } from '@/contexts/user-contexts';
+import { getTranslations } from 'next-intl/server';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,9 +23,10 @@ export default async function AuthLayout({
     redirect('/login');
   }
 
+  const tCommon = await getTranslations('common');
   const user = {
     id: userSession.user.id,
-    name: userSession.user.name || 'Usuário',
+    name: userSession.user.name || tCommon('user'),
     role: userSession.user.role as UserRoleValue,
     email: userSession.user.email,
   };

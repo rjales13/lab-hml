@@ -205,6 +205,7 @@ model User {
   email         String
   emailVerified Boolean   @default(false)
   role          String    @default("user")
+  locale        String?
   banned        Boolean   @default(false)
   banReason     String?
   banExpires    DateTime?

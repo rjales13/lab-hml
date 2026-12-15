@@ -1,4 +1,5 @@
 import { Check, X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -27,11 +28,12 @@ export const ConfirmationDialog = ({
   trigger,
   title,
   description,
-  cancelText = 'Cancelar',
+  cancelText,
   onConfirm,
   open,
   onOpenChange,
 }: iConfirmationDialogProps) => {
+  const t = useTranslations('common');
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       {trigger && <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>}
@@ -43,14 +45,14 @@ export const ConfirmationDialog = ({
         {children && <div className="my-4">{children}</div>}
         <AlertDialogFooter>
           <AlertDialogCancel
-            title={cancelText}
+            title={cancelText ?? t('cancel')}
             className="bg-accent cursor-pointer rounded-md p-1 text-red-600 hover:bg-gray-200"
           >
             <X />
           </AlertDialogCancel>
           {onConfirm && (
             <AlertDialogAction
-              title="Confirmar"
+              title={t('confirm')}
               className="bg-accent cursor-pointer rounded-md p-1 text-blue-950 hover:bg-gray-200"
               onClick={onConfirm}
             >

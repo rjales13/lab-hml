@@ -16,8 +16,12 @@ import { ListTabContent } from '@/components/list-tab-content';
 import { useState } from 'react';
 import { BreadCrumb } from '@/components/breadcrumb';
 import { useAuth } from '@/contexts/user-contexts';
+import { useTranslations } from 'next-intl';
 
 export const Form = (data: Partial<tServicoFormData>) => {
+  const tTabs = useTranslations('tabs');
+  const tFields = useTranslations('fields');
+  const tFieldLabels = useTranslations('fieldLabels');
   const { isAdmin } = useAuth();
   const [activeTab, setActiveTab] = useState('dados');
   const methods = useForm<tServicoFormData>({
@@ -107,7 +111,7 @@ export const Form = (data: Partial<tServicoFormData>) => {
                   }
                 >
                   <Icon className="text-blue-400" />
-                  <span className="hidden lg:block">{tab.description}</span>
+                  <span className="hidden lg:block">{tTabs(tab.value)}</span>
                 </TabsTrigger>
               );
             })}
@@ -121,9 +125,9 @@ export const Form = (data: Partial<tServicoFormData>) => {
             <ListTabContent
               type="input"
               itens={valoresSemNotaWatch}
-              placeholder="ex: 50.00"
+              placeholder={tFields('example', { value: '50.00' })}
               fieldForm="valor_sem_nota"
-              fieldLabel="valor sem nota"
+              fieldLabel={tFieldLabels('valueNoInvoice')}
               monetary={true}
             />
           </TabsContent>
@@ -131,9 +135,9 @@ export const Form = (data: Partial<tServicoFormData>) => {
             <ListTabContent
               type="input"
               itens={valoresComNotaWatch}
-              placeholder="ex: 50.00"
+              placeholder={tFields('example', { value: '50.00' })}
               fieldForm="valor_com_nota"
-              fieldLabel="valor com nota"
+              fieldLabel={tFieldLabels('valueInvoice')}
               monetary={true}
             />
           </TabsContent>
@@ -141,9 +145,9 @@ export const Form = (data: Partial<tServicoFormData>) => {
             <ListTabContent
               type="input"
               itens={valoresUnicidWatch}
-              placeholder="ex: 50.00"
+              placeholder={tFields('example', { value: '50.00' })}
               fieldForm="valor_unicid"
-              fieldLabel="valor unicid"
+              fieldLabel={tFieldLabels('valueUnicid')}
               monetary={true}
             />
           </TabsContent>
@@ -151,9 +155,9 @@ export const Form = (data: Partial<tServicoFormData>) => {
             <ListTabContent
               type="input"
               itens={valoresPinherosWatch}
-              placeholder="ex: 50.00"
+              placeholder={tFields('example', { value: '50.00' })}
               fieldForm="valor_pinheros"
-              fieldLabel="valor pinheros"
+              fieldLabel={tFieldLabels('valuePinheros')}
               monetary={true}
             />
           </TabsContent>

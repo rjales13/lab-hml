@@ -4,13 +4,16 @@ import { Contact } from 'lucide-react';
 import { getAll } from '@/app/actions';
 import { Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { getTranslations } from 'next-intl/server';
+import { useTranslations } from 'next-intl';
 
 export const FuncionarioListTemplate = () => {
+  const t = useTranslations('entities.funcionario');
   return (
     <>
       <AboutSection
-        title="Listagem de Funcionários"
-        subtitle="Veja todos os funcionários cadastrados"
+        title={t('listTitle')}
+        subtitle={t('listSubtitle')}
         icon={Contact}
       />
       <div className="m-auto lg:w-4xl">
@@ -23,6 +26,7 @@ export const FuncionarioListTemplate = () => {
 };
 
 export async function FuncionarioDataTable() {
+  const t = await getTranslations('entities.funcionario');
   const result = await getAll({
     modelKey: 'funcionario',
     fields: ['nome'] as const,
@@ -35,7 +39,7 @@ export async function FuncionarioDataTable() {
       linkableFields={['nome']}
       linkBasePath="funcionario"
       filterableField="nome"
-      filterPlaceholder="Filtrar nomes..."
+      filterPlaceholder={t('filter')}
     />
   );
 }

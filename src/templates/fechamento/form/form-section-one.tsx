@@ -1,12 +1,17 @@
 import { ControlledText } from '@/components/controlled-text';
+import { useTranslations } from 'next-intl';
 
-export const SectionOne = () => (
-  <>
-    <ControlledText
-      name="observacao"
-      label="Observação"
-      placeholder="ex: Desconto de 10% para pagamento à vista"
-      className="h-30"
-    />
-  </>
-);
+export const SectionOne = () => {
+  const t = useTranslations('fields');
+
+  return (
+    <>
+      <ControlledText
+        name="observacao"
+        label={t('observation')}
+        placeholder={t('example', { value: t('examples.discountNote') })}
+        className="h-30"
+      />
+    </>
+  );
+};

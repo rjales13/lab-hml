@@ -5,6 +5,7 @@ import type { tDentistaFormData } from './form-schema';
 import { saveDentista } from '../actions';
 import { getAll, remove } from '@/app/actions';
 import { Form } from './form';
+import { testIntl } from '@/test/intl';
 
 const { routerPush } = vi.hoisted(() => ({
   routerPush: vi.fn(),
@@ -103,6 +104,21 @@ describe('Dentista Form', () => {
     expect(
       screen.getByRole('tab', { name: 'Especialidades' })
     ).toBeInTheDocument();
+  });
+
+  it.each([
+    ['en', 'Name', 'Email', ['Details', 'Phone numbers', 'Specialties']],
+    ['de', 'Name', 'E-Mail', ['Daten', 'Telefonnummern', 'Fachgebiete']],
+  ] as const)('shows labels and tabs in %s', (locale, name, email, tabs) => {
+    testIntl.locale = locale;
+
+    renderForm();
+
+    expect(screen.getByRole('textbox', { name })).toHaveValue('Marcelo Jales');
+    expect(screen.getByRole('textbox', { name: email })).toBeInTheDocument();
+    tabs.forEach((tab) =>
+      expect(screen.getByRole('tab', { name: tab })).toBeInTheDocument()
+    );
   });
 
   it('submits valid dentist data and redirects to the list', async () => {

@@ -3,9 +3,9 @@ import { TABS } from './tabs-trigger';
 
 describe('entrada form tabs', () => {
   it('provides the entry data and services sections in navigation order', () => {
-    expect(TABS.map(({ value, description }) => ({ value, description }))).toEqual([
-      { value: 'dados', description: 'Dados' },
-      { value: 'servicos', description: 'Serviços' },
+    expect(TABS.map(({ value }) => ({ value }))).toEqual([
+      { value: 'dados' },
+      { value: 'servicos' },
     ]);
   });
 });

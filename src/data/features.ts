@@ -11,79 +11,35 @@ import {
   Syringe,
   Wrench,
 } from 'lucide-react';
+import type pt from '../../messages/pt.json';
 
-const homeFeature = [
-  {
-    title: 'Home',
-    description: 'Página inicial',
-    icon: House,
-    link: '/',
-    adminOnly: false,
-  },
+export type FeatureKey = keyof typeof pt.nav;
+
+export interface Feature {
+  key: FeatureKey;
+  icon: typeof House;
+  link: string;
+  adminOnly?: boolean;
+}
+
+export const homeFeature: Feature[] = [
+  { key: 'home', icon: House, link: '/', adminOnly: false },
 ];
 
-const itensFeatures = [
+export const itensFeatures: Feature[] = [
+  { key: 'consultorio', icon: Hospital, link: '/consultorio' },
+  { key: 'dentista', icon: Stethoscope, link: '/dentista' },
+  { key: 'especialidade', icon: Syringe, link: '/especialidade' },
+  { key: 'secretaria', icon: Headset, link: '/secretaria' },
+  { key: 'funcao', icon: BriefcaseBusiness, link: '/funcao' },
+  { key: 'funcionario', icon: Contact, link: '/funcionario' },
+  { key: 'servico', icon: Wrench, link: '/servico' },
+  { key: 'entrada', icon: ListTodo, link: '/entrada' },
+  { key: 'roteiro', icon: Motorbike, link: '/roteiro' },
   {
-    title: 'Consultórios',
-    description: 'Cadastro Consultórios',
-    icon: Hospital,
-    link: '/consultorio',
-  },
-  {
-    title: 'Dentistas',
-    description: 'Cadastro Dentistas',
-    icon: Stethoscope,
-    link: '/dentista',
-  },
-  {
-    title: 'Especialidades',
-    description: 'Cadastro Especialidades',
-    icon: Syringe,
-    link: '/especialidade',
-  },
-  {
-    title: 'Secretárias',
-    description: 'Cadastro Secretárias',
-    icon: Headset,
-    link: '/secretaria',
-  },
-  {
-    title: 'Funções',
-    description: 'Cadastro Funções',
-    icon: BriefcaseBusiness,
-    link: '/funcao',
-  },
-  {
-    title: 'Funcionários',
-    description: 'Cadastro Funcionários',
-    icon: Contact,
-    link: '/funcionario',
-  },
-  {
-    title: 'Serviços',
-    description: 'Cadastro Serviços',
-    icon: Wrench,
-    link: '/servico',
-  },
-  {
-    title: 'Entradas',
-    description: 'Lançamento de Entradas',
-    icon: ListTodo,
-    link: '/entrada',
-  },
-  {
-    title: 'Roteiros',
-    description: 'Planejamento de Roteiros',
-    icon: Motorbike,
-    link: '/roteiro',
-  },
-  {
-    title: 'Fechamento',
-    description: 'Fechamento Mensal',
+    key: 'fechamento',
     icon: ReceiptText,
     link: '/fechamento',
     adminOnly: true,
   },
-].sort((a, b) => a.title.localeCompare(b.title));
-
-export const features = [...homeFeature, ...itensFeatures];
+];
