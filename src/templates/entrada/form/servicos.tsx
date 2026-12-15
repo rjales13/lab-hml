@@ -53,7 +53,9 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { EmptyData } from '@/components/empty-data';
-import { format, parseISO } from 'date-fns';
+import { parseISO } from 'date-fns';
+import { useLocale, useTranslations } from 'next-intl';
+import { intlLocales } from '@/i18n/config';
 import { useAuth } from '@/contexts/user-contexts';
 
 interface iServicoItens {
@@ -110,6 +112,10 @@ export const Servicos = ({
   handleOnPrint,
   handleOnValoresItens,
 }: iServicosProps) => {
+  const t = useTranslations('entradaServicos');
+  const tCommon = useTranslations('common');
+  const tFields = useTranslations('fields');
+  const locale = useLocale();
   const { isAdmin } = useAuth();
 
   const [field, setField] = useState<iItens>({
@@ -354,7 +360,7 @@ export const Servicos = ({
           className="h-10 w-auto cursor-pointer border-2 text-blue-950 transition-shadow duration-300 hover:bg-gray-50"
           disabled={!checkedItens.length}
           onClick={handleUncheckAll}
-          title="desselecionar todos"
+          title={t('uncheckAll')}
         >
           <Undo2 />
         </Button>
@@ -364,7 +370,7 @@ export const Servicos = ({
           className="h-10 w-auto cursor-pointer border-2 text-blue-950 transition-shadow duration-300 hover:bg-gray-50"
           disabled={!newItens.length || !hasNoEntregue}
           onClick={handleCheckAll}
-          title="selecionar todos"
+          title={t('checkAll')}
         >
           <CheckIcon />
         </Button>
@@ -374,7 +380,7 @@ export const Servicos = ({
           className="h-10 w-auto cursor-pointer border-2 text-blue-950 transition-shadow duration-300 hover:bg-gray-50"
           disabled={!checkedItens.length}
           onClick={handlePrint}
-          title="imprimir"
+          title={t('print')}
         >
           <Printer />
         </Button>
@@ -383,7 +389,7 @@ export const Servicos = ({
           variant="outline"
           className="h-10 w-auto cursor-pointer border-2 text-blue-950 transition-shadow duration-300 hover:bg-gray-50"
           onClick={handleOnValoresItens}
-          title="atualizar valores"
+          title={t('updateValues')}
           disabled={!newItens.length || !isAdmin}
         >
           <RefreshCw />
@@ -393,7 +399,7 @@ export const Servicos = ({
           variant="outline"
           className="h-10 w-auto cursor-pointer border-2 text-blue-950 transition-shadow duration-300 hover:bg-gray-50"
           onClick={() => setOpen(true)}
-          title="inserir novo registro"
+          title={t('insert')}
         >
           <Plus />
         </Button>
@@ -456,7 +462,7 @@ export const Servicos = ({
                           <PackageCheck />
                         </TooltipTrigger>
                         <TooltipContent>
-                          <p>Entregue</p>
+                          <p>{t('delivered')}</p>
                         </TooltipContent>
                       </Tooltip>
                     )}
@@ -471,25 +477,33 @@ export const Servicos = ({
 
                     <div className="flex flex-col items-center gap-2 md:flex-row">
                       <Badge className="px-2 py-1" variant="secondary">
-                        Quantidade: {quantidade}
+                        {t('quantityBadge', { value: quantidade })}
                       </Badge>
                       <Badge className="px-2 py-1" variant="secondary">
-                        Repetição: {repeticao}%
+                        {t('repetitionBadge', { value: repeticao })}
                       </Badge>
                       {isAdmin && (
                         <Badge className="px-2 py-1" variant="secondary">
-                          Valor: {monetaryFormat(String(valor))}
+                          {t('valueBadge', {
+                            value: monetaryFormat(String(valor)),
+                          })}
                         </Badge>
                       )}
                       <Badge className="px-2 py-1" variant="secondary">
-                        Desconto: {monetaryFormat(String(desconto))}
+                        {t('discountBadge', {
+                          value: monetaryFormat(String(desconto)),
+                        })}
                       </Badge>
                       <Badge className="px-2 py-1" variant="secondary">
-                        Previsão:{' '}
-                        {format(
-                          parseISO(data_previsao.toISOString().split('T')[0]),
-                          'dd/MM/yyyy'
-                        )}
+                        {t('forecastBadge', {
+                          value: parseISO(
+                            data_previsao.toISOString().split('T')[0]
+                          ).toLocaleDateString(intlLocales[locale], {
+                            day: '2-digit',
+                            month: '2-digit',
+                            year: 'numeric',
+                          }),
+                        })}
                       </Badge>
                     </div>
                   </div>
@@ -504,7 +518,7 @@ export const Servicos = ({
                       )}
                       variant="outline"
                       size="sm"
-                      title={data_saida ? 'Remover Saída' : 'Aplicar Saída'}
+                      title={data_saida ? t('removeExit') : t('applyExit')}
                       onClick={() => handleFinish(idServicoEntrada!)}
                     >
                       {data_saida ? <Undo /> : <CheckCheck />}
@@ -516,7 +530,7 @@ export const Servicos = ({
                           className="cursor-pointer text-blue-950 transition-shadow duration-300 hover:bg-gray-200"
                           variant="outline"
                           size="sm"
-                          title="Editar"
+                          title={t('edit')}
                           onClick={() =>
                             handleEdit({
                               idServicoEntrada,
@@ -537,7 +551,7 @@ export const Servicos = ({
                           className="cursor-pointer text-red-600 transition-shadow duration-300 hover:bg-gray-200"
                           variant="outline"
                           size="sm"
-                          title="Excluir"
+                          title={t('delete')}
                           onClick={() => handleDelete(idServicoEntrada!)}
                         >
                           <Trash />
@@ -554,14 +568,12 @@ export const Servicos = ({
       <Sheet open={open} onOpenChange={handleClose}>
         <SheetContent className="overflow-y-auto">
           <SheetHeader>
-            <SheetTitle>Adicionar Serviços</SheetTitle>
-            <SheetDescription>
-              Informe o os dados no campo abaixo
-            </SheetDescription>
+            <SheetTitle>{t('sheetTitle')}</SheetTitle>
+            <SheetDescription>{t('sheetDescription')}</SheetDescription>
           </SheetHeader>
           <div className="flex flex-col gap-3 px-4">
             <Label htmlFor="servico-combobox" className="min-h-5 text-gray-700">
-              Serviço
+              {t('service')}
             </Label>
             <Popover open={openCBServico} onOpenChange={setOpenCBServico}>
               <PopoverTrigger asChild>
@@ -577,15 +589,18 @@ export const Servicos = ({
                 >
                   {field.servico
                     ? servicoItens.find(({ id }) => id === field.servico)?.value
-                    : 'Clique aqui para buscar'}
+                    : tCommon('clickToSearch')}
                   <ChevronsUpDown className="opacity-50" />
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-(--radix-popover-trigger-width) p-0">
                 <Command>
-                  <CommandInput placeholder="Filtrar..." className="h-9" />
+                  <CommandInput
+                    placeholder={tCommon('filter')}
+                    className="h-9"
+                  />
                   <CommandList>
-                    <CommandEmpty>Não há registros!</CommandEmpty>
+                    <CommandEmpty>{tCommon('noRecordsShort')}</CommandEmpty>
                     <CommandGroup>
                       {servicoItens.map(({ id, value }) => (
                         <CommandItem
@@ -611,12 +626,12 @@ export const Servicos = ({
           </div>
           <div className="flex flex-col gap-3 px-4">
             <Label htmlFor="quantidade" className="min-h-5 text-gray-700">
-              Quantidade
+              {t('quantity')}
             </Label>
             <Input
               id="quantidade"
               type="text"
-              placeholder="ex: 2"
+              placeholder={tFields('example', { value: '2' })}
               className="h-10 px-5"
               value={field.quantidade}
               onChange={(e) => {
@@ -632,12 +647,12 @@ export const Servicos = ({
           </div>
           <div className="flex flex-col gap-3 px-4">
             <Label htmlFor="repeticao" className="min-h-5 text-gray-700">
-              Repetição %
+              {t('repetition')}
             </Label>
             <Input
               id="repeticao"
               type="text"
-              placeholder="ex: 50"
+              placeholder={tFields('example', { value: '50' })}
               className="h-10 px-5"
               value={field.repeticao}
               onChange={(e) => {
@@ -653,12 +668,12 @@ export const Servicos = ({
           </div>
           <div className="flex flex-col gap-3 px-4">
             <Label htmlFor="valor" className="min-h-5 text-gray-700">
-              Valor
+              {t('value')}
             </Label>
             <Input
               id="valor"
               type={isAdmin ? 'text' : 'password'}
-              placeholder="Selecione um serviço para carregar o valor"
+              placeholder={t('valuePlaceholder')}
               className="h-10 px-5"
               value={
                 field.valor
@@ -672,12 +687,12 @@ export const Servicos = ({
           </div>
           <div className="flex flex-col gap-3 px-4">
             <Label htmlFor="desconto" className="min-h-5 text-gray-700">
-              Desconto
+              {t('discount')}
             </Label>
             <Input
               id="desconto"
               type="text"
-              placeholder="ex: 20.00"
+              placeholder={tFields('example', { value: '20.00' })}
               className="h-10 px-5"
               value={desconto}
               onChange={handleDesconto}
@@ -685,7 +700,7 @@ export const Servicos = ({
           </div>
           <div className="flex flex-col gap-3 px-4">
             <Label htmlFor="servico-combobox" className="min-h-5 text-gray-700">
-              Funcionário
+              {t('employee')}
             </Label>
             <Popover
               open={openCBFuncionario}
@@ -708,15 +723,18 @@ export const Servicos = ({
                     ? funcionarioItens.find(
                         ({ id }) => id === field.funcionario
                       )?.value
-                    : 'Clique aqui para buscar'}
+                    : tCommon('clickToSearch')}
                   <ChevronsUpDown className="opacity-50" />
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-(--radix-popover-trigger-width) p-0">
                 <Command>
-                  <CommandInput placeholder="Filtrar..." className="h-9" />
+                  <CommandInput
+                    placeholder={tCommon('filter')}
+                    className="h-9"
+                  />
                   <CommandList>
-                    <CommandEmpty>Não há registros!</CommandEmpty>
+                    <CommandEmpty>{tCommon('noRecordsShort')}</CommandEmpty>
                     <CommandGroup>
                       {funcionarioItens.map(({ id, value }) => (
                         <CommandItem
@@ -747,12 +765,12 @@ export const Servicos = ({
           </div>
           <div className="flex flex-col gap-3 px-4">
             <Label htmlFor="desconto" className="min-h-5 text-gray-700">
-              Data Previsão
+              {t('forecastDate')}
             </Label>
             <Input
               id="data_previsao"
               type="date"
-              placeholder="ex: 20.00"
+              placeholder={tFields('example', { value: '20.00' })}
               className="h-10 px-5"
               value={
                 field.data_previsao
@@ -771,11 +789,11 @@ export const Servicos = ({
               disabled={handleFields()}
               onClick={handleSubmit}
             >
-              Salvar
+              {tCommon('save')}
             </Button>
             <SheetClose asChild>
               <Button variant="outline" className="cursor-pointer">
-                Fechar
+                {tCommon('close')}
               </Button>
             </SheetClose>
           </SheetFooter>

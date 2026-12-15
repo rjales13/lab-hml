@@ -18,8 +18,12 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { BreadCrumb } from '@/components/breadcrumb';
 import { ScrollToTop } from '@/components/scroll-to-top';
+import { useTranslations } from 'next-intl';
 
 export const Form = (data: Partial<tDentistaFormData>) => {
+  const tTabs = useTranslations('tabs');
+  const tFields = useTranslations('fields');
+  const tFieldLabels = useTranslations('fieldLabels');
   const [activeTab, setActiveTab] = useState('dados');
   const methods = useForm<tDentistaFormData>({
     resolver: zodResolver(dentistaFormSchema),
@@ -101,7 +105,7 @@ export const Form = (data: Partial<tDentistaFormData>) => {
                   className="text-md cursor-pointer rounded-md border border-gray-200 bg-white p-2 hover:shadow-xl hover:backdrop-blur-md data-[state=active]:bg-gray-100 data-[state=active]:shadow-xl data-[state=active]:backdrop-blur-md lg:p-4"
                 >
                   <Icon className="text-blue-400" />
-                  <span className="hidden lg:block">{tab.description}</span>
+                  <span className="hidden lg:block">{tTabs(tab.value)}</span>
                 </TabsTrigger>
               );
             })}
@@ -118,10 +122,10 @@ export const Form = (data: Partial<tDentistaFormData>) => {
             <ListTabContent
               type="input"
               itens={telefonesWatch}
-              placeholder="ex: (11) 98765-9876"
+              placeholder={tFields('example', { value: '(11) 98765-9876' })}
               mask="(##) #####-####"
               fieldForm="telefones"
-              fieldLabel="telefone"
+              fieldLabel={tFieldLabels('phone')}
             />
           </TabsContent>
           <TabsContent value="especialidades">
@@ -131,7 +135,7 @@ export const Form = (data: Partial<tDentistaFormData>) => {
               isPending={isPending}
               itens={especialidadesWatch}
               fieldForm="especialidades"
-              fieldLabel="especialidade"
+              fieldLabel={tFieldLabels('specialty')}
             />
           </TabsContent>
         </Tabs>

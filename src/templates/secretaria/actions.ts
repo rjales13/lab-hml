@@ -2,8 +2,8 @@
 
 import { prisma } from '@/lib/prisma';
 import { secretariaFormSchema, tSecretariaFormData } from './form/form-schema';
-import { ERROR_MESSAGES } from '@/lib/messages/errors';
 import { revalidatePath } from 'next/cache';
+import { getTranslations } from 'next-intl/server';
 
 const PATH = 'secretaria';
 const dataPrisma = prisma.secretaria;
@@ -25,7 +25,8 @@ export async function saveSecretaria(data: tSecretariaFormData) {
     }
     revalidatePath(`/${PATH}`);
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorCreatingEN} ${PATH}:`, error);
-    return { error: `${ERROR_MESSAGES.errorCreatingPT} ${PATH}` };
+    console.error(`Error creating ${PATH}:`, error);
+    const tErrors = await getTranslations('errors');
+    return { error: `${tErrors('errorCreating')} ${PATH}` };
   }
 }

@@ -3,8 +3,10 @@ import { BriefcaseBusiness } from 'lucide-react';
 import { Form } from './form';
 import { iSelectedIdProps } from '@/models/selected';
 import { getById } from '@/app/actions';
+import { getTranslations } from 'next-intl/server';
 
 export const FuncaoFormTemplate = async ({ selectedId }: iSelectedIdProps) => {
+  const t = await getTranslations('entities.funcao');
   const result = await getById({
     modelKey: 'funcao',
     fields: { id: selectedId },
@@ -13,8 +15,8 @@ export const FuncaoFormTemplate = async ({ selectedId }: iSelectedIdProps) => {
   return (
     <>
       <AboutSection
-        title="Função"
-        subtitle="Cadastre as informações da função"
+        title={t('formTitle')}
+        subtitle={t('formSubtitle')}
         icon={BriefcaseBusiness}
       />
       <Form {...result} />

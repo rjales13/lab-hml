@@ -1,11 +1,11 @@
 'use server';
 
 import { prisma } from '@/lib/prisma';
-import { ERROR_MESSAGES } from '@/lib/messages/errors';
 import { revalidatePath } from 'next/cache';
 import { fechamentoFormSchema, tFechamentoFormData } from './form/form-schema';
 import { fechamentoType, iFechamentoCloseProps } from '@/models/fechamento';
 import { format, parse } from 'date-fns';
+import { getTranslations } from 'next-intl/server';
 
 interface igetConsultorioDentistaProps {
   id: string;
@@ -122,8 +122,9 @@ async function getSumEntradas({
 
     return total || 0;
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorGettingEN} ${PATH}:`, error);
-    throw new Error(`${ERROR_MESSAGES.errorGettingPT} ${PATH}.`);
+    console.error(`Error getting ${PATH}:`, error);
+    const tErrors = await getTranslations('errors');
+    throw new Error(`${tErrors('errorGetting')} ${PATH}.`);
   }
 }
 
@@ -157,8 +158,9 @@ async function getSumDiscount({ id }: iFechamentoProps) {
 
     return (discountConsultorio + discountDentista) / 100 || 0;
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorCreatingEN} ${PATH}:`, error);
-    throw new Error(`${ERROR_MESSAGES.errorCreatingPT} ${PATH}.`);
+    console.error(`Error creating ${PATH}:`, error);
+    const tErrors = await getTranslations('errors');
+    throw new Error(`${tErrors('errorCreating')} ${PATH}.`);
   }
 }
 
@@ -175,8 +177,9 @@ async function getRoteiroData(id: string) {
       ? format(parse(roteiroData.data, 'yyyy-MM-dd', new Date()), 'dd/MM/yyyy')
       : undefined;
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorGettingEN} ${PATH}:`, error);
-    throw new Error(`${ERROR_MESSAGES.errorGettingPT} ${PATH}.`);
+    console.error(`Error getting ${PATH}:`, error);
+    const tErrors = await getTranslations('errors');
+    throw new Error(`${tErrors('errorGetting')} ${PATH}.`);
   }
 }
 
@@ -190,8 +193,9 @@ async function getServicoData(id: string) {
     });
     return servicoData?.nome || 'Não encontrado';
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorGettingEN} ${PATH}:`, error);
-    throw new Error(`${ERROR_MESSAGES.errorGettingPT} ${PATH}.`);
+    console.error(`Error getting ${PATH}:`, error);
+    const tErrors = await getTranslations('errors');
+    throw new Error(`${tErrors('errorGetting')} ${PATH}.`);
   }
 }
 
@@ -244,8 +248,9 @@ export async function getFechamentoByConsultorioDentista({
       observacao: item.observacao,
     };
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorCreatingEN} ${PATH}:`, error);
-    throw new Error(`${ERROR_MESSAGES.errorCreatingPT} ${PATH}.`);
+    console.error(`Error creating ${PATH}:`, error);
+    const tErrors = await getTranslations('errors');
+    throw new Error(`${tErrors('errorCreating')} ${PATH}.`);
   }
 }
 
@@ -316,8 +321,9 @@ export async function getFechamentos(year: number) {
 
     return [...monthOpened, ...newFechamentos];
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorGettingEN} ${PATH}:`, error);
-    throw new Error(`${ERROR_MESSAGES.errorGettingPT} ${PATH}.`);
+    console.error(`Error getting ${PATH}:`, error);
+    const tErrors = await getTranslations('errors');
+    throw new Error(`${tErrors('errorGetting')} ${PATH}.`);
   }
 }
 
@@ -325,6 +331,7 @@ export async function getConsultorioDentista({
   id,
   isClosed,
 }: igetConsultorioDentistaProps) {
+  const tCommon = await getTranslations('common');
   const PATH = 'entrada';
   const dataPrismaEntrada = prisma.entrada;
   const dataPrismaConsultorio = prisma.consultorio;
@@ -366,8 +373,8 @@ export async function getConsultorioDentista({
             consultorioData?.cobranca === 'consultorio'
               ? `c${entrada.consultorio}`
               : entrada.dentista,
-          nome: consultorioData?.nome || 'Não encontrado',
-          cobrança: consultorioData?.cobranca || 'Não encontrado',
+          nome: consultorioData?.nome || tCommon('notFound'),
+          cobrança: consultorioData?.cobranca || tCommon('notFound'),
         };
       })
     );
@@ -412,8 +419,9 @@ export async function getConsultorioDentista({
 
     return [...listConsultorios, ...listDentistas];
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorGettingEN} ${PATH}:`, error);
-    throw new Error(`${ERROR_MESSAGES.errorGettingPT} ${PATH}.`);
+    console.error(`Error getting ${PATH}:`, error);
+    const tErrors = await getTranslations('errors');
+    throw new Error(`${tErrors('errorGetting')} ${PATH}.`);
   }
 }
 
@@ -607,8 +615,9 @@ export async function getFechamentosByConsultorioOrDentista({
       };
     }
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorGettingEN} ${PATH}:`, error);
-    throw new Error(`${ERROR_MESSAGES.errorGettingPT} ${PATH}.`);
+    console.error(`Error getting ${PATH}:`, error);
+    const tErrors = await getTranslations('errors');
+    throw new Error(`${tErrors('errorGetting')} ${PATH}.`);
   }
 }
 
@@ -646,8 +655,9 @@ export async function downloadFechamento(id: string) {
 
     return allFechamentos;
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorGettingEN} ${PATH}:`, error);
-    throw new Error(`${ERROR_MESSAGES.errorGettingPT} ${PATH}.`);
+    console.error(`Error getting ${PATH}:`, error);
+    const tErrors = await getTranslations('errors');
+    throw new Error(`${tErrors('errorGetting')} ${PATH}.`);
   }
 }
 
@@ -664,7 +674,7 @@ export async function handleFechamento({
 
   try {
     if (!id) {
-      if (!date) throw new Error(ERROR_MESSAGES.dateNotFound);
+      if (!date) throw new Error('Date not found');
       const valorToSave = await getSumEntradas();
       const { id: fechamentoId } = await dataPrisma.create({
         data: {
@@ -713,8 +723,9 @@ export async function handleFechamento({
 
     revalidatePath(`/${PATH}`);
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorGenericEN} ${PATH}:`, error);
-    return { error: `${ERROR_MESSAGES.errorGenericPT} ${PATH}` };
+    console.error(`Error to proceed ${PATH}:`, error);
+    const tErrors = await getTranslations('errors');
+    return { error: `${tErrors('errorGeneric')} ${PATH}` };
   }
 }
 
@@ -778,7 +789,8 @@ export async function saveFechamento({
       });
     }
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorCreatingEN} ${PATH}:`, error);
-    return { error: `${ERROR_MESSAGES.errorCreatingPT} ${PATH}` };
+    console.error(`Error creating ${PATH}:`, error);
+    const tErrors = await getTranslations('errors');
+    return { error: `${tErrors('errorCreating')} ${PATH}` };
   }
 }

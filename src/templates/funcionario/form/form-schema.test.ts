@@ -1,3 +1,4 @@
+import { ERROR_KEYS } from '@/lib/messages/errors';
 import { describe, expect, it } from 'vitest';
 import { funcionarioFormSchema } from './form-schema';
 
@@ -55,7 +56,7 @@ describe('funcionarioFormSchema', () => {
     expect(result.success).toBe(false);
     if (!result.success) {
       expect(result.error.issues.find((issue) => issue.path[0] === 'cpf')?.message)
-        .toBe('CPF inválido.');
+        .toBe(ERROR_KEYS.invalidCPF);
     }
   });
 

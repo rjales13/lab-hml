@@ -4,13 +4,15 @@ import { Syringe } from 'lucide-react';
 import { getAll } from '@/app/actions';
 import { Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { getTranslations } from 'next-intl/server';
 
 export const EspecialidadeListTemplate = async () => {
+  const t = await getTranslations('entities.especialidade');
   return (
     <>
       <AboutSection
-        title="Listagem de Especialidades"
-        subtitle="Veja todas as especialidades cadastradas"
+        title={t('listTitle')}
+        subtitle={t('listSubtitle')}
         icon={Syringe}
       />
       <div className="m-auto lg:w-4xl">
@@ -23,6 +25,7 @@ export const EspecialidadeListTemplate = async () => {
 };
 
 export async function EspecialidadeDataTable() {
+  const t = await getTranslations('entities.especialidade');
   const result = await getAll({
     modelKey: 'especialidade',
     fields: ['nome'] as const,
@@ -35,7 +38,7 @@ export async function EspecialidadeDataTable() {
       linkableFields={['nome']}
       linkBasePath="especialidade"
       filterableField="nome"
-      filterPlaceholder="Filtrar nomes..."
+      filterPlaceholder={t('filter')}
     />
   );
 }

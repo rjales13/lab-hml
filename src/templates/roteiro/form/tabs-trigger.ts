@@ -1,6 +1,7 @@
 import { ListTodo, SquarePen } from 'lucide-react';
+import type { iTab } from '@/models/tab';
 
-export const TABS = [
-  { value: 'dados', description: 'Dados', icon: SquarePen },
-  { value: 'entradas', description: 'Entradas', icon: ListTodo },
+export const TABS: iTab[] = [
+  { value: 'dados', icon: SquarePen },
+  { value: 'entradas', icon: ListTodo },
 ];

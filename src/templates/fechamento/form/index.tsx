@@ -6,6 +6,7 @@ import {
   getFechamentoByConsultorioDentista,
   getFechamentosByConsultorioOrDentista,
 } from '../actions';
+import { getTranslations } from 'next-intl/server';
 
 interface iFechamentoFormTemplateProps extends iSelectedIdProps {
   fechamentoId: string | undefined;
@@ -15,6 +16,7 @@ export const FechamentoFormTemplate = async ({
   selectedId,
   fechamentoId,
 }: iFechamentoFormTemplateProps) => {
+  const t = await getTranslations('entities.fechamento');
   const type =
     selectedId.substring(0, 1) === 'c'
       ? ('consultorio' as const)
@@ -39,8 +41,8 @@ export const FechamentoFormTemplate = async ({
   return (
     <>
       <AboutSection
-        title="Fechamento"
-        subtitle="Informações do fechamento selecionado"
+        title={t('formTitle')}
+        subtitle={t('formSubtitle')}
         icon={ReceiptText}
       />
       <Form

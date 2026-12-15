@@ -12,7 +12,6 @@ import {
 import { Input } from './ui/input';
 import { applyMask } from '@/lib/utils/mask';
 import { iCustomFieldProps } from '@/models/custom-field';
-import { ERROR_MESSAGES } from '@/lib/messages/errors';
 import { capitalize } from '@/lib/utils/capitalize';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { Check, ChevronsUpDown } from 'lucide-react';
@@ -27,6 +26,7 @@ import {
 import { cn } from '@/lib/utils';
 import { iListTabContentProps } from '@/models/list-tab-content';
 import { monetaryFormat } from '@/lib/utils/monetaryFormat';
+import { useTranslations } from 'next-intl';
 
 interface iListSheed extends Omit<iListTabContentProps, 'itens'> {
   oldData: string;
@@ -48,6 +48,9 @@ export const ListSheet = ({
   getValue,
   setOpen,
 }: iListSheed) => {
+  const t = useTranslations('sheet');
+  const tCommon = useTranslations('common');
+  const tErrors = useTranslations('errors');
   const [field, setField] = useState('');
   const [inputError, setInputError] = useState(false);
   const [msgError, setMsgError] = useState('');
@@ -65,7 +68,7 @@ export const ListSheet = ({
     const masked = mask ? applyMask(raw, mask) : raw;
     setField(masked);
     setInputError(masked.trim().length === 0);
-    if (masked.trim().length === 0) setMsgError(ERROR_MESSAGES.required);
+    if (masked.trim().length === 0) setMsgError(tErrors('required'));
   };
 
   const handleClose = () => {
@@ -95,7 +98,7 @@ export const ListSheet = ({
   const handleSubmit = () => {
     if (!checkFieldOrComboBox()) {
       setInputError(true);
-      setMsgError(ERROR_MESSAGES.invalid);
+      setMsgError(tErrors('invalid'));
       return;
     }
 
@@ -122,9 +125,9 @@ export const ListSheet = ({
     <Sheet open={open} onOpenChange={handleClose}>
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>Adicionar {fieldLabelCapitalize}</SheetTitle>
+          <SheetTitle>{t('add', { field: fieldLabelCapitalize })}</SheetTitle>
           <SheetDescription>
-            Informe o {fieldLabel} no campo abaixo
+            {t('enter', { field: fieldLabel })}
           </SheetDescription>
         </SheetHeader>
         {type === 'input' && (
@@ -152,15 +155,18 @@ export const ListSheet = ({
                 >
                   {field
                     ? commandData.find(({ id }) => id === field)?.value
-                    : 'Clique aqui para buscar'}
+                    : tCommon('clickToSearch')}
                   <ChevronsUpDown className="opacity-50" />
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-(--radix-popover-trigger-width) p-0">
                 <Command>
-                  <CommandInput placeholder="Filtrar..." className="h-9" />
+                  <CommandInput
+                    placeholder={tCommon('filter')}
+                    className="h-9"
+                  />
                   <CommandList>
-                    <CommandEmpty>Não há registros!</CommandEmpty>
+                    <CommandEmpty>{tCommon('noRecordsShort')}</CommandEmpty>
                     <CommandGroup>
                       {commandData.map(({ id, value }) => (
                         <CommandItem
@@ -197,11 +203,11 @@ export const ListSheet = ({
             disabled={!checkFieldOrComboBox()}
             onClick={handleSubmit}
           >
-            Salvar
+            {tCommon('save')}
           </Button>
           <SheetClose asChild>
             <Button variant="outline" className="cursor-pointer">
-              Fechar
+              {tCommon('close')}
             </Button>
           </SheetClose>
         </SheetFooter>

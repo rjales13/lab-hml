@@ -1,0 +1,437 @@
+{
+  "errors": {
+    "required": "Required field.",
+    "invalid": "Invalid field.",
+    "invalidEmail": "Invalid email.",
+    "invalidCPF": "Invalid CPF.",
+    "invalidCEP": "Invalid CEP.",
+    "errorCEPToFetch": "Error fetching CEP.",
+    "cepNotFound": "CEP not found.",
+    "notFound": "Record not found.",
+    "notSaved": "The record must be saved first",
+    "dateNotFound": "Date not found.",
+    "genericError": "Something went wrong. Please try again later.",
+    "errorCreating": "Error creating",
+    "errorGetting": "Error listing",
+    "errorDeleting": "Error deleting",
+    "errorUpdating": "Error updating",
+    "errorPrinting": "Error printing",
+    "errorGeneric": "Error processing",
+    "errorDownloading": "Error downloading",
+    "uppercase": "The password must contain at least one uppercase letter.",
+    "lowercase": "The password must contain at least one lowercase letter.",
+    "number": "The password must contain at least one number.",
+    "specialCharacter": "The password must contain at least one special character (e.g. !@#$%^&*).",
+    "minPasswordLength": "The password must be at least 8 characters long.",
+    "invalidLogin": "Invalid email or password. Please try again.",
+    "passwordsDontMatch": "The passwords do not match.",
+    "dashboardMetrics": "Error loading dashboard metrics"
+  },
+  "success": {
+    "adicionado": "Record added successfully!",
+    "editado": "Record updated successfully!",
+    "deletado": "Record removed successfully!",
+    "fechamento": "Closing completed successfully!",
+    "unfechamento": "Closing reverted successfully!"
+  },
+  "info": {
+    "disabledSaveOrDelete": "Go back to the Data tab to Save or Delete!",
+    "saveReminder": "Don't forget to save the form after changing the records."
+  },
+  "nav": {
+    "home": {
+      "title": "Home",
+      "description": "Start page"
+    },
+    "consultorio": {
+      "title": "Clinics",
+      "description": "Clinic records"
+    },
+    "dentista": {
+      "title": "Dentists",
+      "description": "Dentist records"
+    },
+    "especialidade": {
+      "title": "Specialties",
+      "description": "Specialty records"
+    },
+    "secretaria": {
+      "title": "Secretaries",
+      "description": "Secretary records"
+    },
+    "funcao": {
+      "title": "Roles",
+      "description": "Role records"
+    },
+    "funcionario": {
+      "title": "Employees",
+      "description": "Employee records"
+    },
+    "servico": {
+      "title": "Services",
+      "description": "Service records"
+    },
+    "entrada": {
+      "title": "Intakes",
+      "description": "Intake registration"
+    },
+    "roteiro": {
+      "title": "Delivery routes",
+      "description": "Delivery route planning"
+    },
+    "fechamento": {
+      "title": "Monthly closing",
+      "description": "Monthly closing"
+    }
+  },
+  "header": {
+    "greeting": "Hello {name}",
+    "logout": "Log out",
+    "language": "Language"
+  },
+  "sidebar": {
+    "title": "Menu",
+    "description": "Choose one of the options below to navigate"
+  },
+  "login": {
+    "restrictedArea": "Laboratory restricted area",
+    "welcomeBack": "Welcome back",
+    "welcomeBackDescription": "Enter your credentials to access the system.",
+    "createAccountTitle": "Create your account",
+    "createAccountDescription": "Enter your details to create a new account.",
+    "nameLabel": "Name",
+    "namePlaceholder": "Enter your full name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "e.g. csp@gmail.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "confirmPasswordLabel": "Confirm password",
+    "confirmPasswordPlaceholder": "Repeat your password",
+    "hidePassword": "Hide password",
+    "showPassword": "Show password",
+    "createNewAccount": "Create new account",
+    "haveAccount": "Already have an account?",
+    "forgotPassword": "Forgot your password?",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "createAccount": "Create account",
+    "creatingAccount": "Creating account...",
+    "loginSuccess": "Signed in successfully!",
+    "accountCreated": "Account created successfully! Contact the administrator to activate it.",
+    "logoAlt": "Logo"
+  },
+  "common": {
+    "brand": "Laboratory",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "areYouSure": "Are you sure you want to continue?",
+    "cannotUndo": "This action cannot be undone!",
+    "noRecords": "No records...",
+    "noRecordsShort": "No records!",
+    "save": "Save",
+    "close": "Close",
+    "filter": "Filter...",
+    "clickToSearch": "Click here to search",
+    "select": "Select",
+    "noRecordsCombo": "No records",
+    "user": "User",
+    "notFound": "Not found",
+    "yes": "yes",
+    "no": "no"
+  },
+  "navigation": {
+    "home": "home",
+    "voltar": "back",
+    "salvar": "save",
+    "deletar": "delete",
+    "print": "print",
+    "refresh": "refresh"
+  },
+  "breadcrumb": {
+    "main": "Main",
+    "list": "List",
+    "form": "Record"
+  },
+  "table": {
+    "back": "back",
+    "goHome": "go to home",
+    "insert": "add new record",
+    "showing": "Showing",
+    "of": "of",
+    "active": "Active"
+  },
+  "columns": {
+    "nome": "Name",
+    "data": "Date",
+    "created_at": "Created at",
+    "entregue": "Delivered",
+    "consultorio": "Clinic",
+    "dentista": "Dentist",
+    "paciente": "Patient",
+    "cobrança": "Billing"
+  },
+  "list": {
+    "insert": "add new record",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "sheet": {
+    "add": "Add {field}",
+    "enter": "Enter the value for “{field}” below"
+  },
+  "filters": {
+    "pending": "Pending",
+    "pendingTitle": "pending",
+    "all": "All",
+    "allTitle": "all",
+    "updating": "Updating filters...",
+    "month": "Month",
+    "year": "Year",
+    "byDate": "Filter by date",
+    "yes": "Yes",
+    "yesTitle": "yes",
+    "no": "No",
+    "noTitle": "no"
+  },
+  "fechamentoCard": {
+    "open": "Open",
+    "closed": "Closed",
+    "view": "View",
+    "downloading": "Downloading PDF...",
+    "download": "Download PDF",
+    "starting": "Starting closing...",
+    "start": "Start closing",
+    "reverting": "Reverting closing...",
+    "revert": "Revert closing"
+  },
+  "entities": {
+    "especialidade": {
+      "listTitle": "Specialties",
+      "listSubtitle": "See all registered specialties",
+      "formTitle": "Specialty",
+      "formSubtitle": "Enter the specialty details",
+      "filter": "Filter names..."
+    },
+    "funcao": {
+      "listTitle": "Roles",
+      "listSubtitle": "See all registered roles",
+      "formTitle": "Role",
+      "formSubtitle": "Enter the role details",
+      "filter": "Filter names..."
+    },
+    "secretaria": {
+      "listTitle": "Secretaries",
+      "listSubtitle": "See all registered secretaries",
+      "formTitle": "Secretaries",
+      "formSubtitle": "Enter the secretary details",
+      "filter": "Filter names..."
+    },
+    "dentista": {
+      "listTitle": "Dentists",
+      "listSubtitle": "See all registered dentists",
+      "formTitle": "Dentists",
+      "formSubtitle": "Enter the dentist details",
+      "filter": "Filter names..."
+    },
+    "servico": {
+      "listTitle": "Services",
+      "listSubtitle": "See all registered services",
+      "formTitle": "Services",
+      "formSubtitle": "Enter the service details",
+      "filter": "Filter names..."
+    },
+    "funcionario": {
+      "listTitle": "Employees",
+      "listSubtitle": "See all registered employees",
+      "formTitle": "Employee",
+      "formSubtitle": "Enter the employee details",
+      "filter": "Filter names..."
+    },
+    "consultorio": {
+      "listTitle": "Clinics",
+      "listSubtitle": "See all registered clinics",
+      "formTitle": "Clinics",
+      "formSubtitle": "Enter the clinic details",
+      "filter": "Filter names..."
+    },
+    "roteiro": {
+      "listTitle": "Delivery routes",
+      "listSubtitle": "See all registered delivery routes",
+      "formTitle": "Delivery routes",
+      "formSubtitle": "Enter the delivery route details",
+      "filter": "Filter dates..."
+    },
+    "entrada": {
+      "listTitle": "Intakes",
+      "listSubtitle": "See all registered intakes",
+      "formTitle": "Intakes",
+      "formSubtitle": "Enter the intake details",
+      "filter": "Filter patients..."
+    },
+    "fechamento": {
+      "listTitle": "Closing list",
+      "listSubtitle": "See all registered closings",
+      "formTitle": "Closing",
+      "formSubtitle": "Details of the selected closing",
+      "filter": "Filter dates...",
+      "panelTitle": "Closing panel",
+      "panelSubtitle": "See all registered closings"
+    }
+  },
+  "fields": {
+    "name": "Name",
+    "email": "Email",
+    "cro": "CRO",
+    "cep": "CEP",
+    "address": "Address",
+    "number": "Number",
+    "state": "State",
+    "city": "City",
+    "district": "District",
+    "complement": "Complement",
+    "observation": "Notes",
+    "billing": "Billing",
+    "billingClinic": "Clinic",
+    "billingDentist": "Dentist",
+    "rg": "RG",
+    "cpf": "CPF",
+    "birthDate": "Date of birth",
+    "admissionDate": "Hire date",
+    "terminationDate": "Termination date",
+    "date": "Date",
+    "example": "e.g. {value}",
+    "fillCep": "enter the CEP to search",
+    "fillCepAddress": "enter the CEP to look up the address",
+    "examples": {
+      "clinicHours": "Clinic open from 8 am to 6 pm",
+      "landmark": "Next to the bakery",
+      "employeeNote": "Employee in charge of the front desk",
+      "deliveryHours": "Deliver between 8 am and 6 pm",
+      "intakeNote": "Notes about the intake",
+      "discountNote": "10% discount for upfront payment",
+      "service": "Dental prosthesis",
+      "specialty": "General surgery",
+      "role": "Prosthetist",
+      "clinic": "São Paulo Clinic",
+      "patient": "John Smith"
+    },
+    "clinic": "Clinic",
+    "dentist": "Dentist",
+    "patient": "Patient",
+    "searchClinic": "Search for the clinic",
+    "searchDentist": "Search for the dentist"
+  },
+  "fieldLabels": {
+    "phone": "phone number",
+    "dentist": "dentist",
+    "specialty": "specialty",
+    "secretary": "secretary",
+    "role": "role",
+    "valueNoInvoice": "value without invoice",
+    "valueInvoice": "value with invoice",
+    "valueUnicid": "Unicid value",
+    "valuePinheros": "Pinheiros value",
+    "discount": "discount"
+  },
+  "tabs": {
+    "dados": "Details",
+    "telefones": "Phone numbers",
+    "especialidades": "Specialties",
+    "funcoes": "Roles",
+    "entradas": "Intakes",
+    "dentistas": "Dentists",
+    "secretarias": "Secretaries",
+    "entrega": "Delivery details",
+    "servicos": "Services",
+    "valor_sem_nota": "Values without invoice",
+    "valor_com_nota": "Values with invoice",
+    "valor_unicid": "Unicid values",
+    "valor_pinheros": "Pinheiros values",
+    "descontos": "Discounts",
+    "observacao": "Notes"
+  },
+  "fechamentoDashboard": {
+    "total": "Grand total",
+    "totalWithDiscount": "Total after discount(s)",
+    "observation": "Notes",
+    "clinicNotFound": "Clinic not found",
+    "dentistNotFound": "Dentist not found",
+    "date": "Date",
+    "service": "Service",
+    "quantity": "Quantity",
+    "value": "Value",
+    "repetition": "Repetition",
+    "discount": "Discount",
+    "subtotal": "Subtotal"
+  },
+  "roteiroEntradas": {
+    "confirmDelivery": "Click to confirm delivery",
+    "removeDelivery": "Click to remove delivery",
+    "print": "print",
+    "availableServices": "Available services",
+    "itemCount": "{count, plural, one {# item} other {# items}}",
+    "noServices": "No services registered"
+  },
+  "entradaServicos": {
+    "uncheckAll": "deselect all",
+    "checkAll": "select all",
+    "print": "print",
+    "updateValues": "update values",
+    "insert": "add new record",
+    "delivered": "Delivered",
+    "removeExit": "Remove exit",
+    "applyExit": "Apply exit",
+    "edit": "Edit",
+    "delete": "Delete",
+    "sheetTitle": "Add services",
+    "sheetDescription": "Enter the details in the fields below",
+    "service": "Service",
+    "quantity": "Quantity",
+    "repetition": "Repetition %",
+    "value": "Value",
+    "discount": "Discount",
+    "employee": "Employee",
+    "forecastDate": "Expected date",
+    "valuePlaceholder": "Select a service to load its value",
+    "quantityBadge": "Quantity: {value}",
+    "repetitionBadge": "Repetition: {value}%",
+    "valueBadge": "Value: {value}",
+    "discountBadge": "Discount: {value}",
+    "forecastBadge": "Expected: {value}"
+  },
+  "entradaForm": {
+    "valuesTitle": "Service values",
+    "valuesDescription": "Choose the values to use for the services of this intake.",
+    "noInvoice": "Without invoice",
+    "withInvoice": "With invoice",
+    "unicid": "Unicid",
+    "pinheiros": "Pinheiros",
+    "selectToPrint": "Select the clinic, dentist and patient to print the intake(s).",
+    "selectDentist": "Select a dentist to update the service values."
+  },
+  "home": {
+    "title": "Dashboard",
+    "subtitle": "{period} • Last update: {updated}",
+    "currentOperation": "Current operation",
+    "inProductionTitle": "Services in production",
+    "inProductionNote": "This block is kept apart from the filtered cards because it shows what is open right now, in real time.",
+    "inProduction": "In production",
+    "late": "Late",
+    "route": "Delivery route",
+    "openBilling": "Open billing",
+    "readyToBill": "{count, plural, one {# service ready to bill} other {# services ready to bill}}",
+    "lastClosing": "Last closing:",
+    "monthEntries": "Intakes of the month",
+    "monthEntriesSubtitle": "Total intakes in the selected period",
+    "period": "Period",
+    "monthDeliveries": "Deliveries of the month",
+    "pendingExits": "{count, plural, one {# exit awaiting completion} other {# exits awaiting completion}}",
+    "progress": "Progress",
+    "completed": "{count} Completed",
+    "remaining": "{count} Remaining",
+    "updating": "Updating dashboard..."
+  },
+  "notFoundPage": {
+    "message": "Page not found"
+  }
+}

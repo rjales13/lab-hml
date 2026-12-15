@@ -1,4 +1,4 @@
-import { ERROR_MESSAGES } from '@/lib/messages/errors';
+import { ERROR_KEYS } from '@/lib/messages/errors';
 import { z } from 'zod';
 
 export const loginFormSchema = z
@@ -8,17 +8,17 @@ export const loginFormSchema = z
     email: z
       .string()
       .min(1, {
-        message: ERROR_MESSAGES.required,
+        message: ERROR_KEYS.required,
       })
-      .email(ERROR_MESSAGES.invalidEmail),
+      .email(ERROR_KEYS.invalidEmail),
     password: z
       .string()
-      .min(8, { message: ERROR_MESSAGES.minPasswordLength })
-      .regex(/[A-Z]/, { message: ERROR_MESSAGES.uppercase })
-      .regex(/[a-z]/, { message: ERROR_MESSAGES.lowercase })
-      .regex(/[0-9]/, { message: ERROR_MESSAGES.number })
+      .min(8, { message: ERROR_KEYS.minPasswordLength })
+      .regex(/[A-Z]/, { message: ERROR_KEYS.uppercase })
+      .regex(/[a-z]/, { message: ERROR_KEYS.lowercase })
+      .regex(/[0-9]/, { message: ERROR_KEYS.number })
       .regex(/[^A-Za-z0-9]/, {
-        message: ERROR_MESSAGES.specialCharacter,
+        message: ERROR_KEYS.specialCharacter,
       }),
     repeat_password: z.string().optional(),
   })
@@ -31,7 +31,7 @@ export const loginFormSchema = z
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['name'],
-        message: ERROR_MESSAGES.required,
+        message: ERROR_KEYS.required,
       });
     }
 
@@ -39,7 +39,7 @@ export const loginFormSchema = z
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['repeat_password'],
-        message: ERROR_MESSAGES.required,
+        message: ERROR_KEYS.required,
       });
       return;
     }
@@ -48,7 +48,7 @@ export const loginFormSchema = z
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['repeat_password'],
-        message: ERROR_MESSAGES.passwordsDontMatch,
+        message: ERROR_KEYS.passwordsDontMatch,
       });
     }
   });

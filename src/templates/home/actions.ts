@@ -2,22 +2,11 @@
 
 import { format, parseISO } from 'date-fns';
 import { prisma } from '@/lib/prisma';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { intlLocales } from '@/i18n/config';
+import { getMonthName } from '@/lib/utils/monthName';
 
 const SAO_PAULO_TIMEZONE = 'America/Sao_Paulo';
-const MONTH_NAMES = [
-  'Janeiro',
-  'Fevereiro',
-  'Março',
-  'Abril',
-  'Maio',
-  'Junho',
-  'Julho',
-  'Agosto',
-  'Setembro',
-  'Outubro',
-  'Novembro',
-  'Dezembro',
-];
 
 function getSaoPauloDateKey(date: Date) {
   const formatter = new Intl.DateTimeFormat('sv-SE', {
@@ -30,8 +19,8 @@ function getSaoPauloDateKey(date: Date) {
   return format(parseISO(formatter.format(date)), 'yyyy-MM-dd');
 }
 
-function getPeriodLabel(year: number, month: number) {
-  return `${MONTH_NAMES[month - 1]} ${year}`;
+function getPeriodLabel(year: number, month: number, locale: string) {
+  return `${getMonthName(month, locale)} ${year}`;
 }
 
 export async function getDashboardMetrics({
@@ -41,6 +30,7 @@ export async function getDashboardMetrics({
   month: number;
   year: number;
 }) {
+  const locale = await getLocale();
   const now = new Date();
   const todayStr = getSaoPauloDateKey(now);
   const selectedPeriod = `${year}-${String(month).padStart(2, '0')}`;
@@ -151,13 +141,14 @@ export async function getDashboardMetrics({
         potencialCount: faturamentoAbertoCount,
         ultimoValor: ultimoValorComDesconto,
       },
-      periodLabel: getPeriodLabel(year, month),
+      periodLabel: getPeriodLabel(year, month, intlLocales[locale]),
       lastUpdated: new Date().toISOString(),
     };
   } catch (error) {
     console.error('Error fetching dashboard metrics:', error);
+    const tErrors = await getTranslations('errors');
     return {
-      error: 'Erro ao carregar métricas do dashboard',
+      error: tErrors('dashboardMetrics'),
     };
   }
 }

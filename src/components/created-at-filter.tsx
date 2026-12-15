@@ -9,6 +9,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useLocale, useTranslations } from 'next-intl';
+import { intlLocales } from '@/i18n/config';
+import { getMonthName } from '@/lib/utils/monthName';
 
 export interface iCreatedAtFilterProps {
   enabled: boolean;
@@ -22,25 +25,10 @@ export interface iCreatedAtFilterProps {
 }
 
 const START_YEAR = 2026;
-const MONTH_NAMES = [
-  'Janeiro',
-  'Fevereiro',
-  'Março',
-  'Abril',
-  'Maio',
-  'Junho',
-  'Julho',
-  'Agosto',
-  'Setembro',
-  'Outubro',
-  'Novembro',
-  'Dezembro',
-];
-
-function getMonthOptions() {
-  return MONTH_NAMES.map((label, index) => ({
+function getMonthOptions(locale: string) {
+  return Array.from({ length: 12 }, (_, index) => ({
     value: String(index + 1),
-    label,
+    label: getMonthName(index + 1, locale),
   }));
 }
 
@@ -65,8 +53,10 @@ export const CreatedAtFilter = ({
   onMonthChange,
   onYearChange,
   onEnabledChange,
-  label = 'Filtro por data',
+  label,
 }: iCreatedAtFilterProps) => {
+  const t = useTranslations('filters');
+  const locale = useLocale();
   return (
     <div className="flex w-full justify-end">
       <div className="flex w-full flex-col gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3 md:w-auto md:flex-row md:flex-nowrap md:items-center md:gap-2 md:bg-white md:p-1.5">
@@ -79,11 +69,11 @@ export const CreatedAtFilter = ({
             className="w-full border-slate-200 bg-white md:w-36"
             disabled={!enabled || isPending}
           >
-            <SelectValue placeholder="Mês" />
+            <SelectValue placeholder={t('month')} />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
-              {getMonthOptions().map((option) => (
+              {getMonthOptions(intlLocales[locale]).map((option) => (
                 <SelectItem key={option.value} value={option.value}>
                   {option.label}
                 </SelectItem>
@@ -101,7 +91,7 @@ export const CreatedAtFilter = ({
             className="w-full border-slate-200 bg-white md:w-28"
             disabled={!enabled || isPending}
           >
-            <SelectValue placeholder="Ano" />
+            <SelectValue placeholder={t('year')} />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
@@ -124,7 +114,7 @@ export const CreatedAtFilter = ({
             disabled={isPending}
             onCheckedChange={(checked) => onEnabledChange(checked === true)}
           />
-          {label}
+          {label ?? t('byDate')}
         </label>
       </div>
     </div>

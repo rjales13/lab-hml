@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ERROR_MESSAGES } from '@/lib/messages/errors';
+import { ERROR_KEYS } from '@/lib/messages/errors';
 import { loginFormSchema } from './form-schema';
 
 describe('loginFormSchema', () => {
@@ -30,11 +30,11 @@ describe('loginFormSchema', () => {
   });
 
   it.each([
-    ['short', ERROR_MESSAGES.minPasswordLength],
-    ['lowercase1!', ERROR_MESSAGES.uppercase],
-    ['UPPERCASE1!', ERROR_MESSAGES.lowercase],
-    ['NoNumber!!', ERROR_MESSAGES.number],
-    ['NoSpecial1', ERROR_MESSAGES.specialCharacter],
+    ['short', ERROR_KEYS.minPasswordLength],
+    ['lowercase1!', ERROR_KEYS.uppercase],
+    ['UPPERCASE1!', ERROR_KEYS.lowercase],
+    ['NoNumber!!', ERROR_KEYS.number],
+    ['NoSpecial1', ERROR_KEYS.specialCharacter],
   ])('rejects password %s with its matching validation message', (password, message) => {
     const result = loginFormSchema.safeParse({ ...validLogin, password });
 
@@ -68,11 +68,11 @@ describe('loginFormSchema', () => {
         expect.arrayContaining([
           expect.objectContaining({
             path: ['name'],
-            message: ERROR_MESSAGES.required,
+            message: ERROR_KEYS.required,
           }),
           expect.objectContaining({
             path: ['repeat_password'],
-            message: ERROR_MESSAGES.required,
+            message: ERROR_KEYS.required,
           }),
         ])
       );
@@ -92,7 +92,7 @@ describe('loginFormSchema', () => {
       expect(result.error.issues).toContainEqual(
         expect.objectContaining({
           path: ['repeat_password'],
-          message: ERROR_MESSAGES.passwordsDontMatch,
+          message: ERROR_KEYS.passwordsDontMatch,
         })
       );
     }

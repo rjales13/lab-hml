@@ -2,6 +2,7 @@ import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { useWarning } from './index';
 import { toast } from 'sonner';
+import { testIntl } from '@/test/intl';
 
 vi.mock('sonner', () => ({
   toast: {
@@ -49,6 +50,21 @@ describe('useWarning', () => {
 
     expect(vi.mocked(toast.warning)).toHaveBeenCalledWith(
       'Não esqueça de salvar o formulário após fazer alterações nos registros.'
+    );
+  });
+
+  it('shows the reminder in the active language', () => {
+    testIntl.locale = 'de';
+    const { result } = renderHook(() =>
+      useWarning({ mainTab: 'dados', initialTab: 'dados' })
+    );
+
+    act(() => {
+      result.current.handleTabChange('other-tab');
+    });
+
+    expect(vi.mocked(toast.warning)).toHaveBeenCalledWith(
+      'Vergessen Sie nicht, das Formular nach Änderungen an den Einträgen zu speichern.'
     );
   });
 

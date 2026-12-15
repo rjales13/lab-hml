@@ -4,13 +4,16 @@ import { Headset } from 'lucide-react';
 import { getAll } from '@/app/actions';
 import { Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { getTranslations } from 'next-intl/server';
+import { useTranslations } from 'next-intl';
 
 export const SecretariaListTemplate = () => {
+  const t = useTranslations('entities.secretaria');
   return (
     <>
       <AboutSection
-        title="Listagem de Secretárias"
-        subtitle="Veja todas as secretárias cadastradas"
+        title={t('listTitle')}
+        subtitle={t('listSubtitle')}
         icon={Headset}
       />
       <div className="m-auto lg:w-4xl">
@@ -23,6 +26,7 @@ export const SecretariaListTemplate = () => {
 };
 
 export async function SecretariaDataTable() {
+  const t = await getTranslations('entities.secretaria');
   const result = await getAll({
     modelKey: 'secretaria',
     fields: ['nome'] as const,
@@ -35,7 +39,7 @@ export async function SecretariaDataTable() {
       linkableFields={['nome']}
       linkBasePath="secretaria"
       filterableField="nome"
-      filterPlaceholder="Filtrar nomes..."
+      filterPlaceholder={t('filter')}
     />
   );
 }

@@ -20,6 +20,8 @@ import {
 import { ConfirmationDialog } from './confirmation-dialog';
 import { iFechamentoCloseProps } from '@/models/fechamento';
 import { currencyFormatter } from '@/lib/utils/currencyFormatter';
+import { useLocale, useTranslations } from 'next-intl';
+import { intlLocales } from '@/i18n/config';
 
 type FechamentoCardProps = {
   id: string;
@@ -50,9 +52,13 @@ export const FechamentoCard = ({
   isClosing,
   isUnclosing,
 }: FechamentoCardProps) => {
+  const t = useTranslations('fechamentoCard');
+  const tCommon = useTranslations('common');
+  const locale = useLocale();
+
   const statusMap = {
-    aberto: { label: 'Aberto', variant: 'outline' as const },
-    fechado: { label: 'Fechado', variant: 'default' as const },
+    aberto: { label: t('open'), variant: 'outline' as const },
+    fechado: { label: t('closed'), variant: 'default' as const },
   };
 
   const statusInfo = statusMap[status];
@@ -70,7 +76,7 @@ export const FechamentoCard = ({
         >
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-lg font-semibold capitalize">
-              {date.toLocaleString('pt-BR', {
+              {date.toLocaleString(intlLocales[locale], {
                 month: 'long',
                 timeZone: 'UTC',
               })}
@@ -100,7 +106,7 @@ export const FechamentoCard = ({
             onClick={() => onHandleViewCard(id as string)}
           >
             <List />
-            Visualizar
+            {t('view')}
           </DropdownMenuItem>
           {status === 'fechado' && (
             <DropdownMenuItem
@@ -113,7 +119,7 @@ export const FechamentoCard = ({
               ) : (
                 <Download />
               )}
-              {isDownloading ? 'Baixando PDF...' : 'Baixar PDF'}
+              {isDownloading ? t('downloading') : t('download')}
             </DropdownMenuItem>
           )}
         </DropdownMenuGroup>
@@ -132,10 +138,10 @@ export const FechamentoCard = ({
                   ) : (
                     <Check className="h-4 w-4" />
                   )}
-                  {isClosing ? 'Iniciando Fechamento...' : 'Iniciar Fechamento'}
+                  {isClosing ? t('starting') : t('start')}
                 </DropdownMenuItem>
               }
-              title="Tem certeza que deseja continuar?"
+              title={tCommon('areYouSure')}
               onConfirm={() => onHandleCloseCard({ id, date })}
             />
           )}
@@ -153,12 +159,10 @@ export const FechamentoCard = ({
                   ) : (
                     <Undo />
                   )}
-                  {isUnclosing
-                    ? 'Revertendo Fechamento...'
-                    : 'Reverter Fechamento'}
+                  {isUnclosing ? t('reverting') : t('revert')}
                 </DropdownMenuItem>
               }
-              title="Tem certeza que deseja continuar?"
+              title={tCommon('areYouSure')}
               onConfirm={() => onHandleUnCloseCard({ id })}
             />
           )}

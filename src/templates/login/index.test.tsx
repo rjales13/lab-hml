@@ -1,10 +1,11 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { authCLient } from '@/lib/auth/auth-client';
-import { ERROR_MESSAGES } from '@/lib/messages/errors';
 import { LoginTemplate } from './index';
+import { testIntl } from '@/test/intl';
 
-const { signInEmail, signUpEmail, toastError, toastSuccess } = vi.hoisted(() => ({
+const { signInEmail, signUpEmail, toastError, toastSuccess, syncUserLocale } = vi.hoisted(() => ({
+  syncUserLocale: vi.fn(),
   signInEmail: vi.fn(),
   signUpEmail: vi.fn(),
   toastError: vi.fn(),
@@ -16,6 +17,11 @@ vi.mock('@/lib/auth/auth-client', () => ({
     signIn: { email: signInEmail },
     signUp: { email: signUpEmail },
   },
+}));
+
+vi.mock('@/i18n/actions', () => ({
+  syncUserLocale,
+  setLocale: vi.fn().mockResolvedValue({ ok: true }),
 }));
 
 vi.mock('sonner', () => ({
@@ -99,7 +105,7 @@ describe('LoginTemplate', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Acessar conta' }));
 
-    expect(await screen.findByText(ERROR_MESSAGES.required)).toBeInTheDocument();
+    expect(await screen.findByText('Campo obrigatório.')).toBeInTheDocument();
     expect(authCLient.signIn.email).not.toHaveBeenCalled();
   });
 
@@ -184,7 +190,42 @@ describe('LoginTemplate', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Acessar conta' }));
 
     await waitFor(() => {
-      expect(toastError).toHaveBeenCalledWith(ERROR_MESSAGES.invalidLogin);
+      expect(toastError).toHaveBeenCalledWith('E-mail ou senha inválidos. Tente novamente.');
     });
+  });
+
+  it.each([
+    ['en', 'Welcome back', 'Sign in'],
+    ['de', 'Willkommen zurück', 'Anmelden'],
+  ] as const)('renders the login form in %s', (locale, heading, submit) => {
+    testIntl.locale = locale;
+
+    render(<LoginTemplate />);
+
+    expect(screen.getByText(heading)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: submit })).toBeInTheDocument();
+  });
+
+  it('applies the language saved on the account after signing in and confirms in that language', async () => {
+    testIntl.locale = 'de';
+    render(<LoginTemplate />);
+    fireEvent.change(screen.getByRole('textbox', { name: 'E-Mail' }), {
+      target: { value: 'user@example.com' },
+    });
+    fireEvent.change(screen.getByLabelText('Passwort'), {
+      target: { value: 'StrongPass1!' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Anmelden' }));
+
+    await waitFor(() => {
+      expect(toastSuccess).toHaveBeenCalledWith('Erfolgreich angemeldet!');
+    });
+    expect(syncUserLocale).toHaveBeenCalledOnce();
+  });
+
+  it('lets visitors choose the language before signing in', () => {
+    render(<LoginTemplate />);
+
+    expect(screen.getByRole('combobox', { name: 'Idioma' })).toBeInTheDocument();
   });
 });

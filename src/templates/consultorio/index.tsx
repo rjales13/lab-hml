@@ -4,13 +4,16 @@ import { Hospital } from 'lucide-react';
 import { getAll } from '@/app/actions';
 import { Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { getTranslations } from 'next-intl/server';
+import { useTranslations } from 'next-intl';
 
 export const ConsultorioListTemplate = () => {
+  const t = useTranslations('entities.consultorio');
   return (
     <>
       <AboutSection
-        title="Listagem de Consultórios"
-        subtitle="Veja todos os consultórios cadastrados"
+        title={t('listTitle')}
+        subtitle={t('listSubtitle')}
         icon={Hospital}
       />
       <div className="m-auto lg:w-4xl">
@@ -23,6 +26,7 @@ export const ConsultorioListTemplate = () => {
 };
 
 export async function ConsultorioDataTable() {
+  const t = await getTranslations('entities.consultorio');
   const result = await getAll({
     modelKey: 'consultorio',
     fields: ['nome'] as const,
@@ -35,7 +39,7 @@ export async function ConsultorioDataTable() {
       linkableFields={['nome']}
       linkBasePath="consultorio"
       filterableField="nome"
-      filterPlaceholder="Filtrar nomes..."
+      filterPlaceholder={t('filter')}
     />
   );
 }

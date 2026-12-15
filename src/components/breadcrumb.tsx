@@ -8,14 +8,16 @@ import {
 } from './ui/breadcrumb';
 import { iBreadCrumbItems, iBreadCrumbProps } from '@/models/bread-crumb';
 import { usePathname } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 
 export const BreadCrumb = ({ items }: iBreadCrumbProps) => {
   const pathname = usePathname();
+  const t = useTranslations('breadcrumb');
 
   const basicItems: iBreadCrumbItems[] = [
-    { name: 'Principal', isLink: true, link: '/' },
-    { name: 'Listagem', isLink: true, link: `/${pathname.split('/')[1]}` },
-    { name: 'Cadastro', isLink: false },
+    { name: t('main'), isLink: true, link: '/' },
+    { name: t('list'), isLink: true, link: `/${pathname.split('/')[1]}` },
+    { name: t('form'), isLink: false },
   ];
 
   const itemsToRender: iBreadCrumbItems[] = !items?.length ? basicItems : items;

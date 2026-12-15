@@ -11,6 +11,9 @@ import {
 import { LoaderCircle } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useTransition } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import { intlLocales } from '@/i18n/config';
+import { getMonthName } from '@/lib/utils/monthName';
 
 interface iMonthYearComboboxProps {
   selectedMonth: number;
@@ -18,28 +21,13 @@ interface iMonthYearComboboxProps {
 }
 
 const START_YEAR = 2026;
-const MONTH_NAMES = [
-  'Janeiro',
-  'Fevereiro',
-  'Março',
-  'Abril',
-  'Maio',
-  'Junho',
-  'Julho',
-  'Agosto',
-  'Setembro',
-  'Outubro',
-  'Novembro',
-  'Dezembro',
-];
-
-function getMonthOptions() {
+function getMonthOptions(locale: string) {
   const monthOrder = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1];
 
   return monthOrder.map((month) => {
     return {
       value: String(month),
-      label: MONTH_NAMES[month - 1],
+      label: getMonthName(month, locale),
     };
   });
 }
@@ -61,11 +49,14 @@ export const MonthYearCombobox = ({
   selectedMonth,
   selectedYear,
 }: iMonthYearComboboxProps) => {
+  const t = useTranslations('home');
+  const tFilters = useTranslations('filters');
+  const locale = useLocale();
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const monthOptions = getMonthOptions();
+  const monthOptions = getMonthOptions(intlLocales[locale]);
   const yearOptions = getYearOptions();
 
   const navigateToPeriod = (month: string, year: string) => {
@@ -93,7 +84,7 @@ export const MonthYearCombobox = ({
       {isPending && (
         <div className="flex items-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-500">
           <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
-          Atualizando dashboard...
+          {t('updating')}
         </div>
       )}
 
@@ -106,7 +97,7 @@ export const MonthYearCombobox = ({
           className="w-full cursor-pointer md:w-40"
           disabled={isPending}
         >
-          <SelectValue placeholder="Mês" />
+          <SelectValue placeholder={tFilters('month')} />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
@@ -128,7 +119,7 @@ export const MonthYearCombobox = ({
           className="w-full cursor-pointer md:w-32"
           disabled={isPending}
         >
-          <SelectValue placeholder="Ano" />
+          <SelectValue placeholder={tFilters('year')} />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>

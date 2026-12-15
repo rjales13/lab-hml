@@ -2,8 +2,8 @@
 
 import { prisma } from '@/lib/prisma';
 import { entradaFormSchema, tEntradaFormData } from './form/form-schema';
-import { ERROR_MESSAGES } from '@/lib/messages/errors';
 import { revalidatePath } from 'next/cache';
+import { getTranslations } from 'next-intl/server';
 
 const PATH = 'entrada';
 const dataPrisma = prisma.entrada;
@@ -25,8 +25,9 @@ export async function saveEntrada(data: tEntradaFormData) {
     }
     revalidatePath(`/${PATH}`);
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorCreatingEN} ${PATH}:`, error);
-    return { error: `${ERROR_MESSAGES.errorCreatingPT} ${PATH}` };
+    console.error(`Error creating ${PATH}:`, error);
+    const tErrors = await getTranslations('errors');
+    return { error: `${tErrors('errorCreating')} ${PATH}` };
   }
 }
 
@@ -38,6 +39,7 @@ export async function getEntradas(
     year: number;
   }
 ) {
+  const tCommon = await getTranslations('common');
   try {
     const createdAtWhere = createdAtFilter?.enabled
       ? {
@@ -88,8 +90,8 @@ export async function getEntradas(
 
         return {
           id: entrada.id,
-          consultorio: consultorioData?.nome || 'Não encontrado',
-          dentista: dentistaData?.nome || 'Não encontrado',
+          consultorio: consultorioData?.nome || tCommon('notFound'),
+          dentista: dentistaData?.nome || tCommon('notFound'),
           paciente: entrada.paciente,
           created_at: entrada.created_at ?? null,
         };
@@ -98,8 +100,9 @@ export async function getEntradas(
 
     return results;
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorGettingEN} ${PATH}:`, error);
-    throw new Error(`${ERROR_MESSAGES.errorGettingPT} ${PATH}.`);
+    console.error(`Error getting ${PATH}:`, error);
+    const tErrors = await getTranslations('errors');
+    throw new Error(`${tErrors('errorGetting')} ${PATH}.`);
   }
 }
 
@@ -133,8 +136,9 @@ export async function getServicos(type: string) {
               : item.valor_pinheros[0],
     }));
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorGettingEN} ${PATHServico}:`, error);
-    throw new Error(`${ERROR_MESSAGES.errorGettingPT} ${PATHServico}.`);
+    console.error(`Error getting ${PATHServico}:`, error);
+    const tErrors = await getTranslations('errors');
+    throw new Error(`${tErrors('errorGetting')} ${PATHServico}.`);
   }
 }
 
@@ -167,8 +171,9 @@ export async function getDentistasByConsultorio(consultorioId: string) {
       value: item.nome,
     }));
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorGettingEN} ${PATHDentista}:`, error);
-    throw new Error(`${ERROR_MESSAGES.errorGettingPT} ${PATHDentista}.`);
+    console.error(`Error getting ${PATHDentista}:`, error);
+    const tErrors = await getTranslations('errors');
+    throw new Error(`${tErrors('errorGetting')} ${PATHDentista}.`);
   }
 }
 
@@ -189,8 +194,9 @@ export async function getValoresType(
 
     return results?.tipo || '';
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorGettingEN} ${path}:`, error);
-    throw new Error(`${ERROR_MESSAGES.errorGettingPT} ${path}.`);
+    console.error(`Error getting ${path}:`, error);
+    const tErrors = await getTranslations('errors');
+    throw new Error(`${tErrors('errorGetting')} ${path}.`);
   }
 }
 
@@ -218,7 +224,8 @@ export async function saveValoresType(
       });
     }
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorCreatingEN} ${path}:`, error);
-    return { error: `${ERROR_MESSAGES.errorCreatingPT} ${path}` };
+    console.error(`Error creating ${path}:`, error);
+    const tErrors = await getTranslations('errors');
+    return { error: `${tErrors('errorCreating')} ${path}` };
   }
 }

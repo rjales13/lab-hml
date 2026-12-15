@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import { CreatedAtFilter } from '@/components/created-at-filter';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useTransition } from 'react';
+import { useTranslations } from 'next-intl';
 
 export interface iFiltersToolbarProps {
   filter?: 'pending' | 'all';
@@ -32,6 +33,7 @@ export const FiltersToolbar = ({
   onFilterChange,
   onCreatedAtFilterChange,
 }: iFiltersToolbarProps) => {
+  const t = useTranslations('filters');
   const [isTransitionPending, startTransition] = useTransition();
   const router = useRouter();
   const pathname = usePathname();
@@ -102,7 +104,7 @@ export const FiltersToolbar = ({
                   filter === 'pending' &&
                     'border-slate-900 bg-white text-slate-900 shadow-sm hover:bg-white'
                 )}
-                title="pendentes"
+                title={t('pendingTitle')}
                 onClick={() => handleFilterChange('pending')}
               >
                 {isTransitionPending && filter !== 'pending' ? (
@@ -110,7 +112,7 @@ export const FiltersToolbar = ({
                 ) : (
                   <Funnel />
                 )}
-                Pendentes
+                {t('pending')}
               </Button>
 
               <Button
@@ -122,7 +124,7 @@ export const FiltersToolbar = ({
                   filter === 'all' &&
                     'border-slate-900 bg-white text-slate-900 shadow-sm hover:bg-white'
                 )}
-                title="todas"
+                title={t('allTitle')}
                 onClick={() => handleFilterChange('all')}
               >
                 {isTransitionPending && filter !== 'all' ? (
@@ -130,7 +132,7 @@ export const FiltersToolbar = ({
                 ) : (
                   <FunnelX />
                 )}
-                Todas
+                {t('all')}
               </Button>
             </div>
           </div>
@@ -167,7 +169,7 @@ export const FiltersToolbar = ({
       {(isTransitionPending || isPending) && (
         <div className="mt-3 flex items-center justify-end gap-2 text-sm font-medium text-slate-500">
           <LoaderCircle className="h-4 w-4 animate-spin" />
-          Atualizando filtros...
+          {t('updating')}
         </div>
       )}
     </div>

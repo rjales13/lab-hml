@@ -2,9 +2,9 @@
 
 import { prisma } from '@/lib/prisma';
 import { roteiroFormSchema, tRoteiroFormData } from './form/form-schema';
-import { ERROR_MESSAGES } from '@/lib/messages/errors';
 import { revalidatePath } from 'next/cache';
 import { iRoteiroEntradas } from '@/models/roteiro-entradas';
+import { getTranslations } from 'next-intl/server';
 
 const PATH = 'roteiro';
 const dataPrisma = prisma.roteiro;
@@ -22,6 +22,7 @@ export async function getRoteiros(
     year: number;
   }
 ) {
+  const tCommon = await getTranslations('common');
   try {
     const monthRangeStart = new Date(
       Date.UTC(
@@ -87,11 +88,12 @@ export async function getRoteiros(
       id: roteiro.id,
       data: roteiro.data || '—',
       created_at: roteiro.created_at || null,
-      entregue: roteiro.entregue ? 'sim' : 'não',
+      entregue: roteiro.entregue ? tCommon('yes') : tCommon('no'),
     }));
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorGettingEN} ${PATH}:`, error);
-    throw new Error(`${ERROR_MESSAGES.errorGettingPT} ${PATH}.`);
+    console.error(`Error getting ${PATH}:`, error);
+    const tErrors = await getTranslations('errors');
+    throw new Error(`${tErrors('errorGetting')} ${PATH}.`);
   }
 }
 
@@ -152,12 +154,14 @@ export async function saveRoteiro(
 
     revalidatePath(`/${PATH}`);
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorCreatingEN} ${PATH}:`, error);
-    return { error: `${ERROR_MESSAGES.errorCreatingPT} ${PATH}` };
+    console.error(`Error creating ${PATH}:`, error);
+    const tErrors = await getTranslations('errors');
+    return { error: `${tErrors('errorCreating')} ${PATH}` };
   }
 }
 
 export async function getEntradas(idRoteiro: string) {
+  const tCommon = await getTranslations('common');
   const PATHEntrada = 'entrada';
   const dataPrismaEntrada = prisma.entrada;
 
@@ -226,7 +230,7 @@ export async function getEntradas(idRoteiro: string) {
 
                 return {
                   id: servico.idServicoEntrada,
-                  nome: servicoData?.nome || 'Não encontrado',
+                  nome: servicoData?.nome || tCommon('notFound'),
                   roteiro: servico.roteiro,
                   fechamento: servico.fechamento,
                 };
@@ -237,8 +241,8 @@ export async function getEntradas(idRoteiro: string) {
 
         return {
           id: entrada.id,
-          consultorio: consultorioData?.nome || 'Não encontrado',
-          dentista: dentistaData?.nome || 'Não encontrado',
+          consultorio: consultorioData?.nome || tCommon('notFound'),
+          dentista: dentistaData?.nome || tCommon('notFound'),
           paciente: entrada.paciente,
           servicos: servicosData,
         };
@@ -247,8 +251,9 @@ export async function getEntradas(idRoteiro: string) {
 
     return results;
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorGettingEN} ${PATHEntrada}:`, error);
-    return { error: `${ERROR_MESSAGES.errorGettingPT} ${PATHEntrada}:` };
+    console.error(`Error getting ${PATHEntrada}:`, error);
+    const tErrors = await getTranslations('errors');
+    return { error: `${tErrors('errorGetting')} ${PATHEntrada}:` };
   }
 }
 
@@ -363,8 +368,9 @@ export async function getEntradasServicos(
 
     return results;
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorGettingEN} ${PATHEntrada}:`, error);
-    return { error: `${ERROR_MESSAGES.errorGettingEN} ${PATHEntrada}:` };
+    console.error(`Error getting ${PATHEntrada}:`, error);
+    const tErrors = await getTranslations('errors');
+    return { error: `${tErrors('errorGetting')} ${PATHEntrada}:` };
   }
 }
 
@@ -404,7 +410,8 @@ export async function updateEntradas({
       },
     });
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorUpdatingEN} ${PATH}:`, error);
-    return { error: `${ERROR_MESSAGES.errorUpdatingPT} ${PATH}` };
+    console.error(`Error updating ${PATH}:`, error);
+    const tErrors = await getTranslations('errors');
+    return { error: `${tErrors('errorUpdating')} ${PATH}` };
   }
 }

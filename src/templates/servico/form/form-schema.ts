@@ -1,4 +1,4 @@
-import { ERROR_MESSAGES } from '@/lib/messages/errors';
+import { ERROR_KEYS } from '@/lib/messages/errors';
 import { z } from 'zod';
 
 // Convert Brazilian format directly to cents
@@ -20,7 +20,7 @@ const brlToCents = (value: string | number): number => {
 
 export const servicoFormSchema = z.object({
   id: z.string().optional(),
-  nome: z.string().min(1, { message: ERROR_MESSAGES.required }),
+  nome: z.string().min(1, { message: ERROR_KEYS.required }),
   valor_sem_nota: z.array(z.preprocess(brlToCents, z.number().int())),
   valor_com_nota: z.array(z.preprocess(brlToCents, z.number().int())),
   valor_unicid: z.array(z.preprocess(brlToCents, z.number().int())),

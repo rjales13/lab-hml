@@ -1,5 +1,6 @@
 import { ControlledInput } from '@/components/controlled-input';
 import { UnControlledInput } from '@/components/uncontrolled-input';
+import { useTranslations } from 'next-intl';
 
 interface iSectionThreeProps {
   estado: string;
@@ -13,40 +14,44 @@ export const SectionThree = ({
   estado,
   bairro,
   loading,
-}: iSectionThreeProps) => (
-  <>
-    <UnControlledInput
-      name="estado"
-      label="Estado"
-      placeholder="preencha o cep para buscar"
-      className="h-12 px-5"
-      disabled={true}
-      value={estado}
-      loading={loading}
-    />
-    <UnControlledInput
-      name="cidade"
-      label="Cidade"
-      placeholder="preencha o cep para buscar"
-      className="h-12 px-5"
-      disabled={true}
-      value={cidade}
-      loading={loading}
-    />
-    <UnControlledInput
-      name="bairro"
-      label="Bairro"
-      placeholder="preencha o cep para buscar"
-      className="h-12 px-5"
-      disabled={true}
-      value={bairro}
-      loading={loading}
-    />
-    <ControlledInput
-      name="complemento"
-      label="Complemento"
-      placeholder="ex: Próximo à padaria"
-      className="h-12 px-5"
-    />
-  </>
-);
+}: iSectionThreeProps) => {
+  const t = useTranslations('fields');
+
+  return (
+    <>
+      <UnControlledInput
+        name="estado"
+        label={t('state')}
+        placeholder={t('fillCep')}
+        className="h-12 px-5"
+        disabled={true}
+        value={estado}
+        loading={loading}
+      />
+      <UnControlledInput
+        name="cidade"
+        label={t('city')}
+        placeholder={t('fillCep')}
+        className="h-12 px-5"
+        disabled={true}
+        value={cidade}
+        loading={loading}
+      />
+      <UnControlledInput
+        name="bairro"
+        label={t('district')}
+        placeholder={t('fillCep')}
+        className="h-12 px-5"
+        disabled={true}
+        value={bairro}
+        loading={loading}
+      />
+      <ControlledInput
+        name="complemento"
+        label={t('complement')}
+        placeholder={t('example', { value: t('examples.landmark') })}
+        className="h-12 px-5"
+      />
+    </>
+  );
+};

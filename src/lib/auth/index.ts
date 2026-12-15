@@ -32,6 +32,10 @@ export const auth = betterAuth({
         required: true,
         defaultValue: 'user',
       },
+      locale: {
+        type: 'string',
+        required: false,
+      },
     },
   },
 });

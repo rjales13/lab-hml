@@ -1,22 +1,25 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 
 export const Logo = () => {
+  const t = useTranslations('common');
+
   return (
     <Link
       href="/"
-      className="flex items-center gap-4 text-blue-950 bg-clip-text"
+      className="flex items-center gap-4 bg-clip-text text-blue-950"
     >
-      <div className="w-12 h-12 rounded-full overflow-hidden shrink-0">
+      <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full">
         <Image
-          src="/lm.png"
+          src="/logo.png"
           width={300}
           height={300}
-          alt="Laboratorio Marcelo"
+          alt={t('brand')}
           className="object-cover"
         />
       </div>
-      <span className="hidden md:block">Laboratório Marcelo</span>
+      <span className="hidden md:block">{t('brand')}</span>
     </Link>
   );
 };

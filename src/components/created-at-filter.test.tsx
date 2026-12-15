@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CreatedAtFilter, iCreatedAtFilterProps } from './created-at-filter';
+import { testIntl } from '@/test/intl';
 
 describe('CreatedAtFilter', () => {
   const originalScrollIntoView = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView');
@@ -34,6 +35,18 @@ describe('CreatedAtFilter', () => {
     expect(year).toHaveTextContent('2026');
     expect(month).toBeEnabled();
     expect(year).toBeEnabled();
+  });
+
+  it.each([
+    ['en', 'January', 'Filter by date'],
+    ['de', 'Januar', 'Nach Datum filtern'],
+  ] as const)('shows the month and label in %s', (locale, january, label) => {
+    testIntl.locale = locale;
+
+    render(<CreatedAtFilter {...props} />);
+
+    expect(screen.getByRole('checkbox', { name: label })).toBeChecked();
+    expect(screen.getAllByRole('combobox')[0]).toHaveTextContent(january);
   });
 
   it('reports the selected month', async () => {

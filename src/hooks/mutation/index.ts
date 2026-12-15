@@ -1,5 +1,7 @@
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
+import { useTranslations } from 'next-intl';
+import type { SuccessKey } from '@/lib/messages/success';
 
 interface MutationResult {
   error?: string;
@@ -8,11 +10,12 @@ interface MutationResult {
 interface iHandleMutationProps {
   mutationFn: () => Promise<MutationResult | undefined>;
   redirectPath?: string;
-  successMessage: string;
+  successMessage: SuccessKey;
 }
 
 export const useMutation = () => {
   const router = useRouter();
+  const t = useTranslations('success');
 
   const handleMutation = async ({
     mutationFn,
@@ -25,7 +28,7 @@ export const useMutation = () => {
       return false;
     }
 
-    toast.success(successMessage);
+    toast.success(t(successMessage));
     if (redirectPath) router.push(`/${redirectPath}`);
   };
 

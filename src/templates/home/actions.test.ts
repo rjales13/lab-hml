@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { testIntl } from '@/test/intl';
 import { prisma } from '@/lib/prisma';
 import { getDashboardMetrics } from './actions';
 
@@ -147,6 +148,27 @@ describe('getDashboardMetrics', () => {
     expect(prisma.fechamento.findFirst).toHaveBeenCalledWith({
       where: { fechado: true },
       orderBy: { data: 'desc' },
+    });
+  });
+
+  it.each([
+    ['en', 'July 2026'],
+    ['de', 'Juli 2026'],
+  ] as const)('labels the period in %s', async (locale, label) => {
+    testIntl.locale = locale;
+
+    const result = await getDashboardMetrics({ month: 7, year: 2026 });
+
+    expect(result).toMatchObject({ periodLabel: label });
+  });
+
+  it('returns the dashboard error in the active language', async () => {
+    testIntl.locale = 'en';
+    vi.mocked(prisma.entrada.findMany).mockRejectedValue(new Error('down'));
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    await expect(getDashboardMetrics({ month: 7, year: 2026 })).resolves.toEqual({
+      error: 'Error loading dashboard metrics',
     });
   });
 

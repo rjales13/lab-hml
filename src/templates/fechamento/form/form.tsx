@@ -20,6 +20,8 @@ import { SUCCESS_MESSAGES } from '@/lib/messages/success';
 import { saveFechamento } from '../actions';
 import { PdfFechamento } from '@/components/pdf-fechamento';
 import { pdf } from '@react-pdf/renderer';
+import { useLocale, useTranslations } from 'next-intl';
+import { intlLocales } from '@/i18n/config';
 
 const basicItems: iBreadCrumbItems[] = [
   { name: 'Principal', isLink: true, link: '/' },
@@ -42,6 +44,10 @@ export const Form = ({
   type,
   data,
 }: iFormProps) => {
+  const locale = useLocale();
+  const tTabs = useTranslations('tabs');
+  const tFields = useTranslations('fields');
+  const tFieldLabels = useTranslations('fieldLabels');
   const [activeTab, setActiveTab] = useState('dados');
   const { nome, itens, sumEntradas, fechamentoData } = result;
   const methods = useForm<tFechamentoFormData>({
@@ -78,7 +84,7 @@ export const Form = ({
   const discount = discountItens.reduce<number>((acc, cur) => acc + cur, 0);
 
   const referenceDate = fechamentoData
-    ?.toLocaleString('pt-BR', {
+    ?.toLocaleString(intlLocales[locale], {
       month: 'long',
       year: 'numeric',
       timeZone: 'UTC',
@@ -151,7 +157,7 @@ export const Form = ({
                   className="text-md cursor-pointer rounded-md border border-gray-200 bg-white p-2 hover:shadow-xl hover:backdrop-blur-md data-[state=active]:bg-gray-100 data-[state=active]:shadow-xl data-[state=active]:backdrop-blur-md lg:p-4"
                 >
                   <Icon className="text-blue-400" />
-                  <span className="hidden lg:block">{tab.description}</span>
+                  <span className="hidden lg:block">{tTabs(tab.value)}</span>
                 </TabsTrigger>
               );
             })}
@@ -170,9 +176,9 @@ export const Form = ({
             <ListTabContent
               type="input"
               itens={discountItens}
-              placeholder="ex: 10.00"
+              placeholder={tFields('example', { value: '10.00' })}
               fieldForm="desconto"
-              fieldLabel="desconto"
+              fieldLabel={tFieldLabels('discount')}
               monetary={true}
             />
           </TabsContent>

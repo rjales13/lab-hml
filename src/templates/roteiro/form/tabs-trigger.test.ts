@@ -3,9 +3,9 @@ import { TABS } from './tabs-trigger';
 
 describe('roteiro form tabs', () => {
   it('provides data and entry sections in order', () => {
-    expect(TABS.map(({ value, description }) => ({ value, description }))).toEqual([
-      { value: 'dados', description: 'Dados' },
-      { value: 'entradas', description: 'Entradas' },
+    expect(TABS.map(({ value }) => ({ value }))).toEqual([
+      { value: 'dados' },
+      { value: 'entradas' },
     ]);
   });
 });

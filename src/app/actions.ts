@@ -1,9 +1,9 @@
 'use server';
 
 import { ModelKey, prisma } from '@/lib/prisma';
-import { ERROR_MESSAGES } from '@/lib/messages/errors';
 import { iGetProps } from '@/models/get';
 import { revalidatePath } from 'next/cache';
+import { getTranslations } from 'next-intl/server';
 
 type NormalResult<F extends readonly string[]> = Array<
   { id: string } & { [K in F[number]]: string }
@@ -71,8 +71,9 @@ export async function getAll<
 
     return results as GetAllReturn<F, L>;
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorGettingEN} ${modelKey}:`, error);
-    throw new Error(`${ERROR_MESSAGES.errorGettingPT} ${modelKey}.`);
+    console.error(`Error getting ${modelKey}:`, error);
+    const tErrors = await getTranslations('errors');
+    throw new Error(`${tErrors('errorGetting')} ${modelKey}.`);
   }
 }
 
@@ -91,8 +92,9 @@ export async function getById(data: iGetByIdProps) {
 
     return response ?? {};
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorGettingEN} ${modelKey}:`, error);
-    throw new Error(`${ERROR_MESSAGES.errorGettingPT} ${modelKey}.`);
+    console.error(`Error getting ${modelKey}:`, error);
+    const tErrors = await getTranslations('errors');
+    throw new Error(`${tErrors('errorGetting')} ${modelKey}.`);
   }
 }
 
@@ -109,7 +111,8 @@ export async function remove(data: iRemoveProps) {
     });
     revalidatePath(`/${modelKey}`);
   } catch (error) {
-    console.error(`${ERROR_MESSAGES.errorDeletingEN} ${modelKey}:`, error);
-    return { error: `${ERROR_MESSAGES.errorDeletingPT} ${modelKey}:` };
+    console.error(`Error deleting ${modelKey}:`, error);
+    const tErrors = await getTranslations('errors');
+    return { error: `${tErrors('errorDeleting')} ${modelKey}:` };
   }
 }
