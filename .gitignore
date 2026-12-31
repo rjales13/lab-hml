@@ -49,3 +49,5 @@ next-env.d.ts
 
 # playwright demo videos
 /demo-videos
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
